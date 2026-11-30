@@ -226,6 +226,20 @@
             </div>
         </div>
 
+        <!-- 6. NETWORK AUTOMATION ENGINE -->
+        <div class="project">
+            <div class="thumb contain"><img src="images/automation_diagram.png" alt="Enterprise Closed-Loop Network Automation & Compliance Engine diagram"></div>
+            <span class="badge live">Live</span>
+            <span class="tag">NetDevOps &amp; Compliance</span>
+            <h3>Enterprise Network Automation &amp; Compliance Engine</h3>
+            <p>A production-grade, closed-loop network compliance and automated remediation framework. Continuously reconciles multi-vendor infrastructure against NetBox as Single Source of Truth (SSoT), evaluates drift, enforces declarative Jinja2 policies with dry-run safety gates, executes empirical post-validation, and streams real-time JSON audit events to Splunk HEC.</p>
+            <p class="meta"><b>12 verified modules:</b> VLANs, 802.1Q Trunks, Access Ports, STP, ROAS, OSPF, HSRP, Static Routing, NAT/PAT, Syslog, SNMP, 116 Pytest Suite</p>
+            <div class="button-row">
+                <a class="button" href="projects/network-automation-engine.html">View Architecture →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/network-automation-engine" target="_blank">GitHub Repo ↗</a>
+            </div>
+        </div>
+
     </div>
 
     <!-- ---------- IN PROGRESS ---------- -->
@@ -233,12 +247,11 @@
     <div class="projects">
 
         <div class="project upcoming">
-            <div class="thumb contain"><img src="images/automation_diagram.png" alt="Compliance pipeline design: collect state, check drift, remediate, verify"></div>
             <span class="badge wip">In progress</span>
-            <span class="tag">NetDevOps &amp; Compliance</span>
-            <h3>Automated Network Compliance Engine</h3>
-            <p>A modular Python network compliance engine that uses NetBox as a Source of Truth (SOT) to compare desired state against live network devices via Netmiko, NETCONF, and RESTCONF. Features mathematical change validation with Batfish, dependency-aware execution, and automated drift remediation.</p>
-            <p class="meta"><b>Stack:</b> Python, NetBox, Netmiko, NETCONF, RESTCONF, Batfish, Pytest, GitHub Actions</p>
+            <span class="tag">Cloud Networking &amp; GitOps</span>
+            <h3>Multi-Cloud Azure vWAN &amp; Terraform GitOps</h3>
+            <p>Automating global Azure Virtual WAN hub architectures, secure routing intent policies, and cross-region hub-and-spoke connectivity using Terraform, GitHub Actions CI/CD pipelines, and Sentinel policy-as-code validation.</p>
+            <p class="meta"><b>Stack:</b> Terraform, Azure vWAN, GitHub Actions, Sentinel, HCL, Python</p>
         </div>
 
     </div>
@@ -308,9 +321,12 @@
         <!-- 7. NETDEVOPS & AUTOMATION -->
         <div class="skill">
             <span class="tag">NetDevOps &amp; Automation</span>
-            <h3>CI/CD, Terraform &amp; Batfish</h3>
-            <p>Infrastructure as Code using NetBox/Nautobot SOT, Terraform PAN-OS rulebase auditing, Python automated drift remediation, Ansible playbooks, and Batfish mathematical modeling in GitHub Actions.</p>
-            <a class="button" href="projects/palo-alto-security.html#modules">View Evidence →</a>
+            <h3>Closed-Loop Compliance &amp; CI/CD</h3>
+            <p>NetBox Source of Truth reconciliation, multi-transport data collection (Netmiko, NETCONF, RESTCONF), two-phase Jinja2 drift remediation, 116-test offline Pytest CI/CD suite, and real-time Splunk HEC event streaming.</p>
+            <div style="display:flex; gap:14px; margin-top:auto; flex-wrap:wrap;">
+                <a class="button" href="projects/network-automation-engine.html">View Automation Engine →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/network-automation-engine" target="_blank">GitHub Repo ↗</a>
+            </div>
         </div>
 
         <!-- 8. PACKET FORENSICS -->
