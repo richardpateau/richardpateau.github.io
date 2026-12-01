@@ -47,8 +47,8 @@
     .intro p{color:var(--sub);}
 
     /* ---------- cards ---------- */
-    .projects,.skills,.operations,.diagrams{display:grid;gap:20px;}
-    .projects{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));}
+    .projects,.skills,.operations,.diagrams,.ipam-grid{display:grid;gap:20px;}
+    .projects,.ipam-grid{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));}
     .skills{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
     .operations{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
     .diagrams{grid-template-columns:repeat(2,1fr);}
@@ -69,6 +69,7 @@
 
     .meta{font-size:12.5px;color:var(--sub);margin-bottom:14px;}
     .meta b{color:var(--ink);}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.88em;background:#f1f5f9;color:#0f172a;padding:1px 5px;border-radius:4px;border:1px solid #e2e8f0;}
 
     .button{display:inline-block;color:var(--accent);text-decoration:none;font-size:14px;font-weight:700;border-bottom:1.5px solid var(--accent);padding-bottom:1px;margin-top:5px;}
     .button:hover{color:var(--accent-dark);border-bottom-color:var(--accent-dark);}
@@ -105,7 +106,7 @@
     @media (max-width:700px){
         header h1{font-size:30px;}
         nav a{display:inline-block;margin-bottom:8px;}
-        .projects,.diagrams{grid-template-columns:1fr;}
+        .projects,.diagrams,.ipam-grid{grid-template-columns:1fr;}
     }
 </style>
 </head>
@@ -132,6 +133,7 @@
         <a href="index.html">Home</a>
         <a href="#projects">Projects</a>
         <a href="#proof">Proof of Skills</a>
+        <a href="#ipam">IPAM</a>
         <a href="#diagrams">Diagrams</a>
         <a href="#operations">Network Operations</a>
         <a href="#writing">Blog</a>
@@ -355,6 +357,90 @@
             <h3>Incident Triage &amp; Root Cause Analysis</h3>
             <p>Nine end-to-end incident lifecycles investigated from user symptom to root cause and post-change validation across OSPF drops, DHCP starvation, NAT misconfigurations, and BGP route leaks.</p>
             <a class="button" href="projects/root-cause-analysis.html">View Evidence →</a>
+        </div>
+
+        <!-- 11. IPAM, ADDRESSING & DDI -->
+        <div class="skill">
+            <span class="tag">IPAM &amp; DDI Architecture</span>
+            <h3>NetBox, Nautobot &amp; Multi-Site Addressing</h3>
+            <p>Hierarchical IPv4/IPv6 CIDR planning, NetBox v4.7 &amp; Nautobot v3 Source of Truth API automation (102+ managed IPs), Windows DHCP/DNS (DDI), Azure VNet subnetting, MP-BGP multi-VRF overlays, and F5 multi-IP SNAT pools.</p>
+            <a class="button" href="evidence/ipam.html">Open IPAM Registry →</a>
+        </div>
+
+    </div>
+
+    <!-- ---------- IPAM, ADDRESSING & DDI ARCHITECTURE ---------- -->
+    <div id="ipam" class="diagram-header-row">
+        <div class="subhead">IPAM, Addressing &amp; DDI Architecture (49 Documented Prefixes · 5 Repositories)</div>
+        <a class="button" href="evidence/ipam.html">Explore Interactive IPAM Registry →</a>
+    </div>
+    <p class="section-sub" style="margin-top:0;">Source-of-Truth IP Address Management (NetBox &amp; Nautobot), dual-stack IPv6 allocations, Windows DHCP/DNS, Azure VNet CIDR design, multi-VRF SD-WAN overlays, F5 SNAT pools, and DHCP/NAT troubleshooting across five repositories.</p>
+
+    <div class="ipam-grid">
+
+        <!-- 1. ENTERPRISE NETWORK DESIGN (MERIDIAN) -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/ipam/nautobot-prefixes.png" alt="Nautobot v3 IPAM hierarchical prefix registry for Meridian Financial Services"></div>
+            <span class="tag">Nautobot v3 · Dual-Stack IPv6 · Azure · Windows DDI</span>
+            <h3>Enterprise Multi-Site IPAM (Meridian)</h3>
+            <p>Five-site hierarchical addressing (<code>10.10–10.50.0.0/16</code>), <code>172.16.0.0/16</code> WAN /30s, site-coded IPv6 <code>2001:DB8:{10..50}::/48</code>, Azure VNet <code>10.200.0.0/16</code>, Windows DHCP/DNS, and ASA VPN pool <code>10.60.0.100–199</code> automated via Python <code>pynautobot</code>.</p>
+            <p class="meta"><b>Verified Scope:</b> 18 devices, 102 bound IPs, VLANs 10–70 &amp; 110–150, Stateful/Stateless DHCPv6</p>
+            <div class="button-row">
+                <a class="button" href="evidence/ipam.html?project=enterprise">View Prefixes &amp; Captures →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/enterprise-network-design/tree/main/Nautobot" target="_blank">GitHub ↗</a>
+            </div>
+        </div>
+
+        <!-- 2. NETWORK AUTOMATION ENGINE -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/ipam/netbox-roas-interfaces.png" alt="NetBox v4.7 IPAM interface and ROAS gateway modeling"></div>
+            <span class="tag">NetBox v4.7 SSoT · RESTCONF / NETCONF</span>
+            <h3>NetBox IPAM &amp; Closed-Loop Compliance</h3>
+            <p>Authoritative NetBox IPAM managing VLANs 10–70 &amp; 999, <code>roas</code>-tagged gateway subinterfaces (<code>10.10.20–70.1/24</code>), OOB management (<code>192.168.255.0/24</code>), and JSON Config Contexts for HSRP VIPs and four-pillar NAT/PAT pools.</p>
+            <p class="meta"><b>Verified Scope:</b> Programmatic CIDR splitting, RESTCONF PATCH upserts, NETCONF NAT purge/rebuild</p>
+            <div class="button-row">
+                <a class="button" href="evidence/ipam.html?project=automation">View NetBox IPAM →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/network-automation-engine" target="_blank">GitHub ↗</a>
+            </div>
+        </div>
+
+        <!-- 3. FORTINET FORTIGATE SD-WAN -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/ipam/fortinet-vrf-bgp-vpnv4.png" alt="Fortinet SD-WAN MP-BGP VPNv4 multi-VRF routing isolation"></div>
+            <span class="tag">Underlay / Overlay · MP-BGP Multi-VRF · AS 65000</span>
+            <h3>Fortinet SD-WAN Overlay &amp; VRF Addressing</h3>
+            <p>Clean separation of Transport VRF 0 WAN underlays (<code>10.0.1.0/24</code> MPLS, <code>10.0.2.0/24</code> BB), Dual-Hub ADVPN overlays (<code>10.255.1–4.0/24</code>), Inter-Hub DCI (<code>10.255.255.0/30</code>), and MP-BGP VPNv4 Corporate VRF 10 vs. Guest VRF 20.</p>
+            <p class="meta"><b>Verified Scope:</b> 4-tunnel Dual-Hub DR, RD/RT 65000:10 &amp; 65000:20, 100% cross-VRF isolation</p>
+            <div class="button-row">
+                <a class="button" href="evidence/ipam.html?project=fortinet">View Overlay &amp; VRF Map →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/fortinet-sd-wan" target="_blank">GitHub ↗</a>
+            </div>
+        </div>
+
+        <!-- 4. F5 BIG-IP LTM -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/ipam/f5-azure-nic-snat-ips.png" alt="F5 BIG-IP LTM Azure Multi-IP NIC VIP and SNAT pool allocation"></div>
+            <span class="tag">Azure Multi-IP NIC · VIP / Self-IP / SNAT Pool</span>
+            <h3>F5 BIG-IP LTM Cloud ADC Addressing</h3>
+            <p>Single-arm Azure VNet addressing (<code>172.16.0.0/24</code>) cleanly isolating management Self-IP (<code>.4</code>), shared L7 TLS 1.3 VIP (<code>.7</code>), backend NGINX pool members (<code>.5–.6</code>), and dedicated Azure SDN-registered SNAT pool (<code>.10–.11</code>).</p>
+            <p class="meta"><b>Verified Scope:</b> Zero ephemeral port exhaustion, OneConnect multiplexing, encoded cookie IPs</p>
+            <div class="button-row">
+                <a class="button" href="evidence/ipam.html?project=f5">View ADC IP Plan →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/F5-BIGIP-LTM-Lab/tree/main/04-snat" target="_blank">GitHub ↗</a>
+            </div>
+        </div>
+
+        <!-- 5. ROOT CAUSE ANALYSIS LAB -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/ipam/rca-dhcp-relay-bindings.png" alt="Cisco IOS DHCP relay lease binding post-remediation"></div>
+            <span class="tag">DHCP · Relay · NAT/PAT · BGP Prefix · HSRP VIP</span>
+            <h3>IPAM &amp; Addressing Fault Forensics (RCA Lab)</h3>
+            <p>Packet-verified operational troubleshooting across five addressing failure classes: DHCP pool subnet mismatch (INC-001), broken <code>ip helper-address</code> relay (INC-006), NAT ACL prefix drop (INC-007), BGP prefix typo (INC-008), and HSRP VIP mismatch (INC-009).</p>
+            <p class="meta"><b>Verified Scope:</b> 10.10.10.0/24 LAN, 10.20.20.0/24 DHCP server, 192.0.2.0/30 WAN, Wireshark DORA &amp; NAT PCAPs</p>
+            <div class="button-row">
+                <a class="button" href="evidence/ipam.html?project=rca">View Addressing RCAs →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/root-cause-analysis-lab" target="_blank">GitHub ↗</a>
+            </div>
         </div>
 
     </div>
