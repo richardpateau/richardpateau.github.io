@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Richard Pateau | IPAM, Multi-Site Addressing & DDI Architecture: NetBox v4.7 & Nautobot v3 Source of Truth, Dual-Stack IPv4/IPv6 subnetting, Windows DHCP/DNS, Azure VNet CIDRs, Multi-VRF MP-BGP, F5 SNAT Pools, and DHCP/NAT incident forensics.">
-<title>IPAM &amp; Addressing Architecture | Richard Pateau</title>
+<meta name="description" content="Richard Pateau | IPAM & Network Source of Truth Architecture: Nautobot v3 and NetBox v4.7 hierarchical prefix registries, VLAN schemas, pynautobot/pynetbox API automation, Day-1 zero-touch onboarding, and closed-loop compliance.">
+<title>IPAM &amp; Network Source of Truth (Nautobot &amp; NetBox) | Richard Pateau</title>
 <style>
     :root{
         --accent:#0d9488;
@@ -81,19 +81,12 @@
     table.ipam-table tbody tr:last-child td{border-bottom:none;}
     table.ipam-table tbody tr:hover{background:#f9fafb;}
     .cidr{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12.5px;font-weight:700;color:#0f172a;background:#f1f5f9;padding:3px 7px;border-radius:5px;border:1px solid #e2e8f0;display:inline-block;white-space:nowrap;}
-    .cidr.v6{background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe;}
     .mono-sub{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;color:#334155;}
     .repo-chip{font-size:11px;font-weight:700;color:var(--accent-dark);display:block;margin-bottom:2px;}
     .site-sub{font-size:12.5px;color:var(--sub);}
     .plat-badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;}
     .plat-nautobot{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
     .plat-netbox{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}
-    .plat-azure{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;}
-    .plat-ddi{background:#fef3c7;color:#92400e;border:1px solid #fde68a;}
-    .plat-ipv6{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;}
-    .plat-fortinet{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
-    .plat-f5{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;}
-    .plat-rca{background:#f3f4f6;color:#374151;border:1px solid #d1d5db;}
 
     /* ---------- visual evidence cards ---------- */
     .evidence-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
@@ -110,8 +103,8 @@
     .ev-body h3{font-size:15.5px;line-height:1.35;color:var(--ink);margin-bottom:6px;}
     .ev-body p{font-size:13.5px;color:var(--sub);line-height:1.5;}
 
-    /* ---------- repo architecture summary cards ---------- */
-    .repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;}
+    /* ---------- platform comparison cards ---------- */
+    .repo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
     .repo-card{background:#fff;padding:24px;border-radius:10px;border:1px solid var(--line);border-top:3px solid var(--accent);display:flex;flex-direction:column;}
     .repo-card .tag{display:block;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
     .repo-card h3{font-size:18px;margin-bottom:10px;color:var(--ink);}
@@ -153,10 +146,11 @@
 
     @media (max-width:820px){
         header h1{font-size:28px;}
+        .repo-grid{grid-template-columns:1fr;}
         .lb-nav{display:none;}
     }
     @media (max-width:600px){
-        .evidence-grid,.repo-grid{grid-template-columns:1fr;}
+        .evidence-grid{grid-template-columns:1fr;}
         .stats-bar{grid-template-columns:1fr 1fr;}
         .search-wrap{max-width:none;}
     }
@@ -169,25 +163,25 @@
         <a class="back-link" href="../index.html#proof">← Back to Proof of Skills</a>
         <div>
             <a href="#registry">Prefix Registry</a>
-            <a href="#evidence">Visual Proof (24)</a>
-            <a href="#repos">Architecture by Repo</a>
+            <a href="#evidence">IPAM Captures (18)</a>
+            <a href="#platforms">Platform Architecture</a>
         </div>
     </div>
 </nav>
 
 <header>
     <div class="container">
-        <div class="kicker">Proof of Skills · IP Address Management, SSoT &amp; DDI</div>
-        <h1>IPAM, Multi-Site Addressing &amp; DDI Architecture</h1>
+        <div class="kicker">Proof of Skills · IP Address Management &amp; Source of Truth</div>
+        <h1>IPAM &amp; Network Source of Truth (Nautobot &amp; NetBox)</h1>
         <p class="subtitle">
-            Deterministic CIDR planning, dual-stack IPv4/IPv6 allocation, automated NetBox &amp; Nautobot Single Source of Truth (SSoT) modeling, centralized Windows DDI (DHCP/DNS), multi-VRF SD-WAN overlays, Azure VNet subnetting, and F5 multi-IP SNAT pools documented across five engineering repositories.
+            Hands-on IP Address Management (IPAM) and Single Source of Truth (SOT) engineering implemented in <b>Nautobot v3</b> and <b>NetBox v4.7</b> — replacing static spreadsheets with REST API-driven prefix hierarchies, VLAN registries, relational interface-to-IP bindings, Day-1 zero-touch onboarding, and closed-loop compliance.
         </p>
         <div class="tag-row">
-            <span class="badge live">NetBox v4.7 &amp; Nautobot v3 SSoT</span>
-            <span class="badge tech">Dual-Stack IPv4 / IPv6</span>
-            <span class="badge tech">Windows DDI (DHCP · DNS)</span>
-            <span class="badge tech">Azure VNet &amp; F5 SNAT Pools</span>
-            <span class="badge tech">MP-BGP Multi-VRF Overlays</span>
+            <span class="badge live">Nautobot v3 IPAM</span>
+            <span class="badge live">NetBox v4.7 SOT</span>
+            <span class="badge tech">pynautobot &amp; pynetbox</span>
+            <span class="badge tech">RESTCONF · NETCONF · Netmiko</span>
+            <span class="badge tech">102+ Automated IP Bindings</span>
         </div>
     </div>
 </header>
@@ -196,20 +190,20 @@
 
     <div class="stats-bar">
         <div class="stat-box">
-            <b id="statTotalPrefixes">49</b>
-            <span>Documented Prefixes &amp; Pools</span>
-        </div>
-        <div class="stat-box">
-            <b>5</b>
-            <span>Engineering Repositories</span>
-        </div>
-        <div class="stat-box">
             <b>2</b>
-            <span>SSoT Platforms (NetBox · Nautobot)</span>
+            <span>IPAM Platforms (Nautobot · NetBox)</span>
         </div>
         <div class="stat-box">
-            <b id="statTotalCaptures">24</b>
-            <span>IPAM &amp; DDI Evidence Captures</span>
+            <b id="statTotalPrefixes">20</b>
+            <span>Modeled Prefixes &amp; Subnets</span>
+        </div>
+        <div class="stat-box">
+            <b id="statTotalCaptures">18</b>
+            <span>Verified IPAM Captures</span>
+        </div>
+        <div class="stat-box">
+            <b>102+</b>
+            <span>API-Bound Interface IPs</span>
         </div>
     </div>
 
@@ -217,40 +211,35 @@
     <div class="controls" aria-label="Filter IPAM entries and evidence">
         <div class="controls-row">
             <div class="filter-group" id="projectFilters">
-                <span class="filter-label">Repository:</span>
-                <button class="pill active" data-project="all">All (5 Repos)</button>
-                <button class="pill" data-project="enterprise">Enterprise Network</button>
-                <button class="pill" data-project="automation">Automation Engine</button>
-                <button class="pill" data-project="fortinet">Fortinet SD-WAN</button>
-                <button class="pill" data-project="f5">F5 BIG-IP LTM</button>
-                <button class="pill" data-project="rca">Root Cause Analysis</button>
+                <span class="filter-label">IPAM Platform:</span>
+                <button class="pill active" data-project="all">All (Nautobot &amp; NetBox)</button>
+                <button class="pill" data-project="nautobot">Nautobot v3 (Meridian)</button>
+                <button class="pill" data-project="netbox">NetBox v4.7 (Automation Engine)</button>
             </div>
             <div class="search-wrap">
-                <input id="searchInput" class="search-input" type="search" placeholder="Search CIDR, VLAN, VRF, ASN, DHCP, NetBox, IPv6...">
+                <input id="searchInput" class="search-input" type="search" placeholder="Search CIDR, VLAN, ROAS, HSRP, NAT, pynautobot...">
             </div>
         </div>
         <div class="controls-row">
             <div class="filter-group" id="domainFilters">
-                <span class="filter-label">Domain:</span>
-                <button class="pill active" data-domain="all">All Domains</button>
-                <button class="pill" data-domain="lan">Core LAN &amp; VLANs</button>
-                <button class="pill" data-domain="ipv6">IPv6 Dual-Stack</button>
-                <button class="pill" data-domain="wan">WAN / Overlay / VRF</button>
-                <button class="pill" data-domain="cloud">Cloud &amp; ADC</button>
-                <button class="pill" data-domain="ddi">DDI / NAT / VPN</button>
+                <span class="filter-label">Scope:</span>
+                <button class="pill active" data-domain="all">All Scopes</button>
+                <button class="pill" data-domain="lan">Prefixes &amp; VLANs</button>
+                <button class="pill" data-domain="wan">WAN &amp; Routing</button>
+                <button class="pill" data-domain="context">Config Contexts &amp; Services</button>
             </div>
             <div class="results-meta">Showing <b id="visiblePrefixCount">0</b> prefixes &amp; <b id="visibleEvidenceCount">0</b> captures</div>
         </div>
     </div>
 
     <!-- =================================================================
-         1. INTERACTIVE MASTER IPAM PREFIX & ADDRESSING REGISTRY
+         1. INTERACTIVE MASTER IPAM PREFIX REGISTRY
          ================================================================= -->
     <section id="registry" class="block-section">
         <div class="section-head">
             <div>
-                <h2>Master IPAM Prefix, VLAN &amp; Pool Registry</h2>
-                <p>Live, searchable addressing database compiled directly from Nautobot/NetBox SSoT inventories, router configs, Azure VNets, FortiOS VRF tables, and F5 TMOS pools.</p>
+                <h2>Nautobot &amp; NetBox IPAM Prefix Registry</h2>
+                <p>Authoritative prefixes, VLANs, interface gateway contracts, and Config Context addressing blocks queried directly via <code>pynautobot</code> and <code>pynetbox</code>.</p>
             </div>
             <button id="clearFiltersTop" class="button secondary" type="button">Reset Filters</button>
         </div>
@@ -261,11 +250,11 @@
                     <thead>
                         <tr>
                             <th>Prefix / IP Block</th>
-                            <th>Repository &amp; Site</th>
-                            <th>VLAN / VRF / ASN</th>
-                            <th>Key IPs / Gateways / Pool</th>
-                            <th>IPAM / Platform</th>
-                            <th>Role &amp; Engineering Purpose</th>
+                            <th>Repository &amp; Scope</th>
+                            <th>VLAN / Routing Context</th>
+                            <th>Key Bound IPs / Gateways</th>
+                            <th>IPAM Platform</th>
+                            <th>SOT Modeling &amp; Automation Role</th>
                         </tr>
                     </thead>
                     <tbody id="ipamTableBody"></tbody>
@@ -280,13 +269,13 @@
     </section>
 
     <!-- =================================================================
-         2. VISUAL IPAM, SSoT & DDI EVIDENCE GALLERY
+         2. VISUAL IPAM EVIDENCE GALLERY (NAUTOBOT + NETBOX ONLY)
          ================================================================= -->
     <section id="evidence" class="block-section">
         <div class="section-head">
             <div>
-                <h2>SSoT, IPAM &amp; DDI Visual Evidence (24 Captures)</h2>
-                <p>Click any screenshot to inspect full-resolution Nautobot/NetBox IPAM views, Day-1 automated prefix onboarding, Azure VNet allocations, Windows DHCP/DNS zones, IPv6 DHCPv6 pools, MP-BGP VRFs, and F5 SNAT NICs.</p>
+                <h2>Nautobot &amp; NetBox Visual Evidence (18 Captures)</h2>
+                <p>Click any screenshot to inspect full-resolution Nautobot v3 prefix/IP tables, REST API JSON payloads, Day-1 automated onboarding, NetBox v4.7 VLANs, ROAS interfaces, custom fields, and Config Contexts.</p>
             </div>
         </div>
 
@@ -297,100 +286,51 @@
     </section>
 
     <!-- =================================================================
-         3. IPAM ARCHITECTURE SUMMARY BY REPOSITORY
+         3. PLATFORM ARCHITECTURE COMPARISON
          ================================================================= -->
-    <section id="repos" class="block-section">
+    <section id="platforms" class="block-section">
         <div class="section-head">
             <div>
-                <h2>IPAM Design Architecture Across All 5 Repositories</h2>
-                <p>How each repository applies structured IP planning, programmatic Source of Truth reconciliation, and operational DDI controls.</p>
+                <h2>IPAM Platform Architecture Breakdown</h2>
+                <p>Two complementary production SOT implementations demonstrating both Day-1 automated provisioning (Nautobot) and Day-2 closed-loop compliance reconciliation (NetBox).</p>
             </div>
         </div>
 
         <div class="repo-grid">
 
-            <!-- 1. ENTERPRISE NETWORK DESIGN -->
+            <!-- 1. NAUTOBOT v3 -->
             <div class="repo-card">
-                <span class="tag">Nautobot v3 · Dual-Stack IPv6 · Azure · Windows DDI</span>
-                <h3>Enterprise Network Design (Meridian)</h3>
-                <p>Hierarchical 5-site enterprise addressing (`10.10–10.50.0.0/16`) managed in Nautobot v3 IPAM with automated Python (`pynautobot`) Day-1 onboarding of 18 devices and 102 interface IPs.</p>
+                <span class="tag">Nautobot v3 · Enterprise Network Design (Meridian)</span>
+                <h3>Nautobot IPAM &amp; Day-1 Zero-Touch Onboarding</h3>
+                <p>Centralized IPAM and DCIM database modeling all five Meridian enterprise sites, replacing manual spreadsheets with structured REST API objects consumed by Python, Ansible, and monitoring tools.</p>
                 <ul>
-                    <li><b>Site Supernets:</b> 10.10–10.50.0.0/16 + 172.16.0.0/16 WAN /30s + 10.255.0.0/16 Loopbacks</li>
-                    <li><b>IPv6 Dual-Stack:</b> Site-coded 2001:DB8:{10..50}::/48, /64 per VLAN, SLAAC + Stateful/Stateless DHCPv6</li>
-                    <li><b>Hybrid Cloud &amp; DDI:</b> Azure VNet 10.200.0.0/16 (ASN 65515), Windows DHCP Relay &amp; DNS Forward/PTR, ASA VPN Pool 10.60.0.100–199</li>
+                    <li><b>Prefix Hierarchy:</b> <code>10.10–10.50.0.0/16</code> site supernets, <code>172.16.0.0/16</code> WAN /30s, <code>10.255.0.0/16</code> loopbacks, <code>192.0.2.0/29</code> ISP peering</li>
+                    <li><b>Relational Binding:</b> Idempotent <code>pynautobot</code> pipeline creates Interfaces → IP Objects → <code>assigned_object_id</code> → <code>primary_ip4</code></li>
+                    <li><b>Verified Scale:</b> Onboarded 18 network devices and 102 routed/management IPs into Nautobot + Cisco ISE in 4 minutes 17 seconds</li>
+                    <li><b>Downstream Consumers:</b> Powers Jinja2 config generation, Ansible dynamic inventory, and automated PRTG/Grafana discovery</li>
                 </ul>
                 <div class="button-row">
-                    <button class="button" type="button" onclick="jumpToRepo('enterprise')">Filter Prefixes ↑</button>
-                    <a class="button" href="../projects/meridian.html">Project Page →</a>
-                    <a class="button secondary" href="https://github.com/richardpateau/enterprise-network-design" target="_blank" rel="noopener">GitHub ↗</a>
+                    <button class="button" type="button" onclick="jumpToRepo('nautobot')">Filter Nautobot ↑</button>
+                    <a class="button" href="../projects/meridian.html#nautobot">Project Page →</a>
+                    <a class="button secondary" href="https://github.com/richardpateau/enterprise-network-design/tree/main/Nautobot" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
             </div>
 
-            <!-- 2. NETWORK AUTOMATION ENGINE -->
+            <!-- 2. NETBOX v4.7 -->
             <div class="repo-card">
-                <span class="tag">NetBox v4.7 SSoT · RESTCONF / NETCONF · Closed-Loop</span>
-                <h3>Network Automation &amp; Compliance Engine</h3>
-                <p>NetBox v4.7 acts as the authoritative IPAM and DCIM database driving closed-loop compliance audits and Jinja2/YANG remediation across VLANs, ROAS gateways, HSRP VIPs, OSPF, static routes, and NAT.</p>
+                <span class="tag">NetBox v4.7 · Network Automation &amp; Compliance Engine</span>
+                <h3>NetBox IPAM &amp; Closed-Loop Drift Remediation</h3>
+                <p>Authoritative NetBox v4.7 Source of Truth powering continuous multi-transport compliance audits (Netmiko, RESTCONF, NETCONF) with Jinja2 remediation, dry-run safety gates, and Splunk HEC telemetry.</p>
                 <ul>
-                    <li><b>IPAM API Sync:</b> Queries <code>nb.ipam.ip_addresses</code> &amp; <code>nb.ipam.vlans</code> with programmatic CIDR splitting</li>
-                    <li><b>ROAS &amp; VLANs:</b> VLANs 10–70 &amp; 999 modeled in NetBox; tagged <code>roas</code> subinterfaces (10.10.20–70.1/24) pushed via RESTCONF PATCH</li>
-                    <li><b>Config Contexts:</b> Declarative HSRP VIPs (192.168.10.1/.20.1), NAT/PAT pools, static routes, and OOB Mgmt 192.168.255.0/24</li>
+                    <li><b>Direct IPAM API Queries:</b> Pulls <code>nb.ipam.ip_addresses.all()</code> and <code>nb.ipam.vlans.all()</code> with programmatic Python <code>ipaddress</code> CIDR splitting</li>
+                    <li><b>VLANs &amp; ROAS Gateways:</b> Models VLANs 10–70 &amp; 999 plus <code>roas</code>-tagged gateway subinterfaces (<code>10.10.20–70.1/24</code>) enforced via RESTCONF PATCH</li>
+                    <li><b>Custom Fields &amp; Tags:</b> Drives interface operational intent (<code>should_be_up</code>, <code>roas</code>, <code>ospf</code>, STP edge guards, access/trunk VLAN whitelists)</li>
+                    <li><b>JSON Config Contexts:</b> Declares HSRP VIPs (<code>192.168.10.1/.20.1</code>), static routes, OSPF processes, four-pillar NAT/PAT pools, and SNMP/Syslog collectors</li>
                 </ul>
                 <div class="button-row">
-                    <button class="button" type="button" onclick="jumpToRepo('automation')">Filter Prefixes ↑</button>
+                    <button class="button" type="button" onclick="jumpToRepo('netbox')">Filter NetBox ↑</button>
                     <a class="button" href="../projects/network-automation-engine.html">Project Page →</a>
                     <a class="button secondary" href="https://github.com/richardpateau/network-automation-engine" target="_blank" rel="noopener">GitHub ↗</a>
-                </div>
-            </div>
-
-            <!-- 3. FORTINET SD-WAN -->
-            <div class="repo-card">
-                <span class="tag">Underlay / Overlay Separation · MP-BGP VPNv4 · Dual-Hub</span>
-                <h3>Fortinet FortiGate SD-WAN &amp; Fabrics</h3>
-                <p>Clean multi-layer addressing separating physical MPLS/Broadband transport underlays, ADVPN hub-and-spoke overlay loopbacks, DCI interconnects, and MP-BGP multi-VRF customer routing tables.</p>
-                <ul>
-                    <li><b>WAN Underlays:</b> ISP-A MPLS 10.0.1.0/24 (/30 P2Ps) &amp; ISP-B Broadband 10.0.2.0/24 (/30 P2Ps) in Transport VRF 0</li>
-                    <li><b>ADVPN Overlays:</b> 10.255.1–4.0/24 Hub/Spoke /32 tunnel endpoints + 10.255.255.0/30 Inter-Hub DCI (AS 65000)</li>
-                    <li><b>Multi-VRF Isolation:</b> VRF 10 Corp (RT 65000:10) vs. VRF 20 Guest/IoT (VLAN 20, RT 65000:20) with 100% cross-VRF drop</li>
-                </ul>
-                <div class="button-row">
-                    <button class="button" type="button" onclick="jumpToRepo('fortinet')">Filter Prefixes ↑</button>
-                    <a class="button" href="../projects/fortinet-fortigate-sdwan.html">Project Page →</a>
-                    <a class="button secondary" href="https://github.com/richardpateau/fortinet-sd-wan" target="_blank" rel="noopener">GitHub ↗</a>
-                </div>
-            </div>
-
-            <!-- 4. F5 BIG-IP LTM -->
-            <div class="repo-card">
-                <span class="tag">Azure Multi-IP NIC · VIP / Self-IP / SNAT Pool Isolation</span>
-                <h3>F5 BIG-IP LTM Application Delivery</h3>
-                <p>Cloud-native ADC addressing inside Azure <code>vnet-eastus-1</code> (<code>172.16.0.0/24</code>), decoupling management Self-IPs, shared Virtual Server VIPs, backend server pools, and scale-out SNAT egress pools.</p>
-                <ul>
-                    <li><b>VIP &amp; Self-IP:</b> Shared L7 VIP <code>172.16.0.7</code> (TCP/80 &amp; 443) isolated from Primary Self-IP <code>172.16.0.4</code></li>
-                    <li><b>Azure SNAT Pool:</b> Secondary static NIC IPs <code>172.16.0.10</code> &amp; <code>172.16.0.11</code> preventing ephemeral port exhaustion</li>
-                    <li><b>Pool &amp; Clients:</b> Backend NGINX nodes <code>172.16.0.5–.6</code> &amp; test clients <code>172.16.0.8–.9</code> with cookie IP encoding verified</li>
-                </ul>
-                <div class="button-row">
-                    <button class="button" type="button" onclick="jumpToRepo('f5')">Filter Prefixes ↑</button>
-                    <a class="button" href="../projects/f5-big-ip-ltm.html">Project Page →</a>
-                    <a class="button secondary" href="https://github.com/richardpateau/F5-BIGIP-LTM-Lab" target="_blank" rel="noopener">GitHub ↗</a>
-                </div>
-            </div>
-
-            <!-- 5. ROOT CAUSE ANALYSIS LAB -->
-            <div class="repo-card">
-                <span class="tag">DHCP · Relay · NAT/PAT · BGP Prefix · HSRP VIP Forensics</span>
-                <h3>Root Cause Analysis Lab</h3>
-                <p>Real-world IPAM and addressing fault remediation verified with Wireshark PCAPs, CLI state diffs, and ServiceNow tickets across DHCP scopes, relay helpers, NAT ACLs, BGP announcements, and HSRP VIPs.</p>
-                <ul>
-                    <li><b>DHCP &amp; Relay (INC-001/006):</b> Fixed pool subnet mismatch (10.10.20.0 → 10.10.10.0/24) &amp; broken helper IP (10.20.20.11 → .1)</li>
-                    <li><b>NAT &amp; BGP (INC-007/008):</b> Corrected NAT-INSIDE ACL (10.10.20.0/30 → 10.10.10.0/24) &amp; BGP network prefix typo (10.10.100.0 → .10.0)</li>
-                    <li><b>HSRP VIP (INC-009):</b> Resolved asymmetric standby VIP mismatch (10.10.10.11 → 10.10.10.1) restoring sub-second gateway failover</li>
-                </ul>
-                <div class="button-row">
-                    <button class="button" type="button" onclick="jumpToRepo('rca')">Filter Prefixes ↑</button>
-                    <a class="button" href="../projects/root-cause-analysis.html">Project Page →</a>
-                    <a class="button secondary" href="https://github.com/richardpateau/root-cause-analysis-lab" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
             </div>
 
@@ -427,366 +367,158 @@
 
 <script>
 const PREFIX_DATA = [
-    // ================= 1. ENTERPRISE NETWORK DESIGN (MERIDIAN) =================
+    // ================= 1. NAUTOBOT v3 (ENTERPRISE NETWORK DESIGN) =================
     {
-        cidr: "10.10.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "New York HQ",
+        cidr: "10.10.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "New York HQ",
         domain: "lan", vlanVrf: "VLANs 10–70, 80, 999",
-        keyIps: "R1: .2 · R2: .3 · HSRP VIP: .1 · Mgmt SWs: 10.10.50.10–13",
+        keyIps: "HQ-R1: .2 · HQ-R2: .3 · Mgmt SW1–4: 10.10.50.10–13 · ASA DMZ: 10.10.80.1–2",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "HQ supernet segmented into Users (10), Voice (20), Servers (30), Guest (40), Mgmt (50), Printers/IoT (60), Infra (70), and ASA DMZ (10.10.80.0/24)."
+        role: "HQ parent supernet in Nautobot Locations hierarchy covering Users, Voice, Servers, Guest, Management, Printers/IoT, Infra, and DMZ."
     },
     {
-        cidr: "10.20.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Chicago Branch",
+        cidr: "10.20.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Chicago Branch",
         domain: "lan", vlanVrf: "VLANs 10–70 · OSPF Area 20",
-        keyIps: "CHI-R1: 10.20.x.2 · CHI-R2: 10.20.x.3",
+        keyIps: "CHI-R1: 10.20.x.2/24 · CHI-R2: 10.20.x.3/24",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Regional branch LAN summary block with standardized 3rd-octet-to-VLAN mapping (10.20.10.0/24–10.20.70.0/24)."
+        role: "Chicago regional prefix block modeled in Nautobot IPAM with deterministic 3rd-octet-to-VLAN numbering."
     },
     {
-        cidr: "10.30.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Dallas Branch",
+        cidr: "10.30.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Dallas Branch",
         domain: "lan", vlanVrf: "VLANs 10–70 · OSPF Area 30",
-        keyIps: "DAL-R1: 10.30.x.2 · DAL-R2: 10.30.x.3",
+        keyIps: "DAL-R1: 10.30.x.2/24 · DAL-R2: 10.30.x.3/24",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Regional branch LAN summary block with IPv4/IPv6 dual-stack relay to HQ DHCP/DHCPv6 services."
+        role: "Dallas regional prefix block onboarded automatically via pynautobot YAML inventory and validated against live running configs."
     },
     {
-        cidr: "10.40.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Miami Branch",
+        cidr: "10.40.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Miami Branch",
         domain: "lan", vlanVrf: "VLANs 10–70 · OSPF Area 40",
-        keyIps: "MIA-R1: 10.40.x.2 · MIA-R2: 10.40.x.3",
+        keyIps: "MIA-R1: 10.40.x.2/24 · MIA-R2: 10.40.x.3/24",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Regional branch LAN summary block managed in Nautobot Locations hierarchy and validated via pynautobot API."
+        role: "Miami regional prefix block queried via Nautobot REST API for Jinja2 config rendering and drift auditing."
     },
     {
-        cidr: "10.50.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Ashburn DR",
-        domain: "lan", vlanVrf: "VLANs 110–150 · OSPF Area 50",
-        keyIps: "ASH-R1 / ASH-R2 · Transit 10.255.112.0/29",
+        cidr: "10.50.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Ashburn DR",
+        domain: "lan", vlanVrf: "DR VLANs 110–150 · OSPF Area 50",
+        keyIps: "ASH-R1 / ASH-R2 · Transit: 10.255.112.1 & .5/29",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Disaster Recovery site using isolated DR VLAN IDs: DR-Servers (110), DR-Voice (120), DR-Apps (130), DR-Mgmt (140), DR-Infra (150)."
+        role: "Disaster Recovery site prefix block tracking isolated DR VLANs (110–150) and dedicated DR core router interfaces."
     },
     {
-        cidr: "172.16.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Enterprise WAN Core",
-        domain: "wan", vlanVrf: "OSPF Area 0 · P2P /30s",
-        keyIps: "172.16.0.0/30–.12/30 (EDGE-1) · 172.16.1.0/30–.12/30 (EDGE-2)",
+        cidr: "172.16.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Enterprise WAN Core",
+        domain: "wan", vlanVrf: "OSPF Area 0 · P2P /30 Links",
+        keyIps: "EDGE-1: 172.16.0.1–.13/30 · EDGE-2: 172.16.1.1–.13/30",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Dual-homed point-to-point /30 WAN transit links interconnecting HQ-EDGE-1/2 to Chicago, Dallas, Miami, and Ashburn DR."
+        role: "Point-to-point /30 WAN transit supernet connecting HQ-EDGE-1/2 to all four regional branches and Ashburn DR."
     },
     {
-        cidr: "10.255.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "All 5 Sites",
-        domain: "wan", vlanVrf: "Loopbacks /32 & Transit /29s",
+        cidr: "10.255.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "All 5 Sites",
+        domain: "wan", vlanVrf: "Loopbacks /32 & ASA Transit /29s",
         keyIps: "Site Lo0: 10.255.{10..50}.1–2/32 · ASA Transit: 10.255.110–111.0/29",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Dedicated Router IDs for OSPF/iBGP peering (AS 65000) and firewall-to-edge/core /29 transit segments."
+        role: "Dedicated OSPF/BGP Router ID loopbacks (AS 65000) and firewall-to-edge/core /29 transit segments bound as primary_ip4."
     },
     {
-        cidr: "192.0.2.0/29", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "HQ Edge ISP Peering",
+        cidr: "192.0.2.0/29", repo: "nautobot", repoName: "Meridian Enterprise", site: "HQ ISP Peering",
         domain: "wan", vlanVrf: "eBGP AS 65000 ↔ 65001 / 65002",
         keyIps: "ISP-A: 192.0.2.2/30 (HQ-EDGE-1) · ISP-B: 192.0.2.6/30 (HQ-EDGE-2)",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Dual-ISP external eBGP peering block with Local Preference and AS-Path prepending traffic engineering."
+        role: "Dual-ISP external eBGP peering block tracked in Nautobot IPAM alongside WAN-EDGE device roles."
     },
     {
-        cidr: "10.200.0.0/16", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Microsoft Azure VNet",
-        domain: "cloud", vlanVrf: "Meridian-Azure-VNet · ASN 65515",
-        keyIps: "Non-overlapping hybrid cloud CIDR peered via IPsec/BGP",
-        platform: "Azure VNet", platClass: "plat-azure",
-        role: "Dedicated hybrid cloud VNet address space cleanly separated from on-premises 10.10–10.50/16 blocks to avoid route overlap."
-    },
-    {
-        cidr: "10.200.10.0/24", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Azure · Apps Tier",
-        domain: "cloud", vlanVrf: "Subnet: Azure-Apps · NSG",
-        keyIps: "MERIDIAN-AZ-WEB01: 10.200.10.4 (No Public IP · NAT GW Egress)",
-        platform: "Azure VNet", platClass: "plat-azure",
-        role: "Micro-segmented application workload subnet protected by NSGs and outbound Azure NAT Gateway."
-    },
-    {
-        cidr: "10.200.20.0/24", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Azure · Infra Tier",
-        domain: "cloud", vlanVrf: "Subnet: Azure-Infrastructure",
-        keyIps: "Reserved for cloud shared services & monitoring",
-        platform: "Azure VNet", platClass: "plat-azure",
-        role: "Isolated cloud infrastructure tier enforcing strict separation from customer-facing application servers."
-    },
-    {
-        cidr: "10.200.255.0/27", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "Azure · VPN Gateway",
-        domain: "cloud", vlanVrf: "Subnet: GatewaySubnet · ASN 65515",
-        keyIps: "Route-based S2S IKEv2 VPN ↔ Meridian ASA HA",
-        platform: "Azure VNet", platClass: "plat-azure",
-        role: "Top-of-VNet /27 dedicated exclusively to Azure VPN Gateway for dynamic eBGP route propagation."
-    },
-    {
-        cidr: "10.10.{10,20,40,60}.0/24", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "HQ Windows DDI",
-        domain: "ddi", vlanVrf: "VLANs 10, 20, 40, 60",
-        keyIps: "DHCP/DNS: 172.16.109.133 (meridian-dc1.meridian.local)",
-        platform: "Windows DDI", platClass: "plat-ddi",
-        role: "Centralized Windows Server DHCP scopes served across VLANs via HQ-R1 ip helper-address + AD-integrated Forward & Reverse (PTR) DNS zones."
-    },
-    {
-        cidr: "10.60.0.0/24", v6: false, repo: "enterprise", repoName: "Enterprise Network", site: "HQ Cisco ASA VPN",
-        domain: "ddi", vlanVrf: "Meridian-VPN-Pool",
-        keyIps: "Pool: 10.60.0.100 – 10.60.0.199 · ASA: 10.255.111.1",
-        platform: "Windows DDI", platClass: "plat-ddi",
-        role: "Dedicated Remote Access AnyConnect IP pool assigned post Entra ID SAML SSO authentication with split-tunnel VPN ACLs."
-    },
-    {
-        cidr: "2001:DB8:10::/48", v6: true, repo: "enterprise", repoName: "Enterprise Network", site: "New York HQ (IPv6)",
-        domain: "ipv6", vlanVrf: "OSPFv3 Area 0 · /64 per VLAN",
-        keyIps: "VLAN 30: 2001:DB8:10:30::/64 · DNS: 2001:DB8:10:FFFD::3 · HSRP: FE80::30",
-        platform: "IPv6 Dual-Stack", platClass: "plat-ipv6",
-        role: "Site-coded HQ IPv6 /48 running OSPFv3 AF, IPv6 HSRPv2, SLAAC + Stateless DHCPv6 (O-flag), Stateful DHCPv6 (M-flag) on VLAN 30, and Rogue-RA ACLs."
-    },
-    {
-        cidr: "2001:DB8:20::/48", v6: true, repo: "enterprise", repoName: "Enterprise Network", site: "Chicago (IPv6)",
-        domain: "ipv6", vlanVrf: "OSPFv3 · /64 per VLAN",
-        keyIps: "Example VLAN 30: 2001:DB8:20:30::/64",
-        platform: "IPv6 Dual-Stack", platClass: "plat-ipv6",
-        role: "Chicago site-coded IPv6 /48 aligned 1:1 with IPv4 2nd octet (20) and VLAN ID in 4th hextet for instant visual summarization."
-    },
-    {
-        cidr: "2001:DB8:30::/48", v6: true, repo: "enterprise", repoName: "Enterprise Network", site: "Dallas (IPv6)",
-        domain: "ipv6", vlanVrf: "OSPFv3 · DHCPv6 Relay",
-        keyIps: "Example VLAN 30: 2001:DB8:30:30::/64 (Relays to HQ-R1)",
-        platform: "IPv6 Dual-Stack", platClass: "plat-ipv6",
-        role: "Dallas dual-stack /48 featuring branch DHCPv6 relay using link-address pool selection on HQ-R1."
-    },
-    {
-        cidr: "2001:DB8:40::/48", v6: true, repo: "enterprise", repoName: "Enterprise Network", site: "Miami (IPv6)",
-        domain: "ipv6", vlanVrf: "OSPFv3 · /64 per VLAN",
-        keyIps: "Example VLAN 30: 2001:DB8:40:30::/64",
-        platform: "IPv6 Dual-Stack", platClass: "plat-ipv6",
-        role: "Miami dual-stack /48 supporting /128 loopbacks and summarized OSPFv3 intra/inter-area routing."
-    },
-    {
-        cidr: "2001:DB8:50::/48", v6: true, repo: "enterprise", repoName: "Enterprise Network", site: "Ashburn DR (IPv6)",
-        domain: "ipv6", vlanVrf: "OSPFv3 Area 50 · /64 per VLAN",
-        keyIps: "Example VLAN 30/DR: 2001:DB8:50:30::/64",
-        platform: "IPv6 Dual-Stack", platClass: "plat-ipv6",
-        role: "Ashburn Disaster Recovery dual-stack IPv6 /48 allocation integrated with BGP IPv6 Address Families."
+        cidr: "192.168.255.0/24", repo: "nautobot", repoName: "Meridian Enterprise", site: "Automation / Host OOB",
+        domain: "context", vlanVrf: "Management Termination",
+        keyIps: "HQ-EDGE-1 Fa5/0: 192.168.255.10/24",
+        platform: "Nautobot v3", platClass: "plat-nautobot",
+        role: "Host-to-lab management termination prefix provisioned in Nautobot inventory.yml for API, Ansible, and monitoring reachability."
     },
 
-    // ================= 2. NETWORK AUTOMATION ENGINE (NETBOX SSoT) =================
+    // ================= 2. NETBOX v4.7 (NETWORK AUTOMATION ENGINE) =================
     {
-        cidr: "192.168.255.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "OOB Management",
-        domain: "lan", vlanVrf: "Management Plane · Gi1",
-        keyIps: "HQ-EDGE-1: 192.168.255.10 · HQ-EDGE-2: 192.168.255.11",
+        cidr: "192.168.255.0/24", repo: "netbox", repoName: "Automation Engine", site: "OOB Management Plane",
+        domain: "lan", vlanVrf: "DCIM primary_ip4 · Gi1",
+        keyIps: "HQ-EDGE-1: 192.168.255.10/24 · HQ-EDGE-2: 192.168.255.11/24",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Out-of-band NetBox primary_ip4 automation plane carrying Netmiko SSH, RESTCONF HTTPS, and NETCONF RPC sessions."
+        role: "Out-of-band NetBox primary_ip4 management plane used by the automation engine for Netmiko SSH, RESTCONF HTTPS, and NETCONF RPCs."
     },
     {
-        cidr: "10.10.20.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.20",
+        cidr: "10.10.20.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.20",
         domain: "lan", vlanVrf: "VLAN 20 (VOICE) · Tag: roas",
         keyIps: "Gateway: 10.10.20.1/24 (RESTCONF YANG PATCH)",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Authoritative NetBox IPAM prefix + VLAN contract programmatically split via Python ipaddress and enforced on IOS-XE subinterfaces."
+        role: "Authoritative NetBox IPAM interface & VLAN contract split programmatically via Python ipaddress and enforced on IOS-XE subinterfaces."
     },
     {
-        cidr: "10.10.30.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.30",
+        cidr: "10.10.30.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.30",
         domain: "lan", vlanVrf: "VLAN 30 (SERVERS) · Tag: roas",
         keyIps: "Gateway: 10.10.30.1/24",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Server broadcast domain validated for 802.1Q encapsulation parity, IP/mask accuracy, and OSPF Area 0 advertisement."
+        role: "Server broadcast domain validated for 802.1Q encapsulation parity, IP/mask accuracy, and OSPF Area 0 route advertisement."
     },
     {
-        cidr: "10.10.40.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.40",
+        cidr: "10.10.40.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.40",
         domain: "lan", vlanVrf: "VLAN 40 (GUEST) · Tag: roas",
         keyIps: "Gateway: 10.10.40.1/24",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Guest VLAN modeled in NetBox IPAM with automated drift healing and closed-loop post-remediation verification."
+        role: "Guest VLAN modeled in NetBox IPAM with closed-loop drift healing and automated post-remediation RESTCONF verification."
     },
     {
-        cidr: "10.10.50.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.50",
+        cidr: "10.10.50.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.50",
         domain: "lan", vlanVrf: "VLAN 50 (MANAGEMENT) · Tag: roas",
         keyIps: "Gateway: 10.10.50.1/24 · Static NAT host .10",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Switch management VLAN synchronized across NetBox VLANs, 802.1Q trunk whitelists, and ROAS gateway subinterfaces."
+        role: "Management VLAN synchronized across NetBox IPAM VLANs, 802.1Q trunk whitelists, and ROAS gateway subinterfaces."
     },
     {
-        cidr: "10.10.60.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.60",
+        cidr: "10.10.60.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.60",
         domain: "lan", vlanVrf: "VLAN 60 (PRINTERS_IOT) · Tag: roas",
         keyIps: "Gateway: 10.10.60.1/24",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "IoT/Printer segment protected by NetBox custom fields (stp_portfast, stp_bpdu_guard, should_be_up) and access-port compliance."
+        role: "IoT/Printer segment guarded by NetBox custom fields (should_be_up, stp_portfast, stp_bpdu_guard) and access-port compliance."
     },
     {
-        cidr: "10.10.70.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.70",
-        domain: "lan", vlanVrf: "VLAN 70 (NET_INFRA) · Tag: roas",
-        keyIps: "Gateway: 10.10.70.1/24 · VLAN 999 NATIVE_UNUSED",
+        cidr: "10.10.70.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.70",
+        domain: "lan", vlanVrf: "VLAN 70 (NET_INFRA) · VLAN 999 NATIVE",
+        keyIps: "Gateway: 10.10.70.1/24 · 8 Active NetBox VLANs (10–70, 999)",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Network infrastructure VLAN backed by NetBox IPAM VLAN schema (8 active VLANs: 10–70 & 999)."
+        role: "Network infrastructure VLAN backed by NetBox IPAM VLAN schema with case-insensitive name diffing and zero-touch provisioning."
     },
     {
-        cidr: "192.168.10.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox HSRP & OSPF",
-        domain: "lan", vlanVrf: "HSRPv2 Group 10 · OSPF Area 0",
+        cidr: "192.168.10.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox HSRP & OSPF",
+        domain: "context", vlanVrf: "HSRPv2 Group 10 · OSPF Area 0",
         keyIps: "VIP: 192.168.10.1 · R1: .2 · R2: .3",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         role: "First-hop redundancy gateway contract stored in NetBox Config Context and enforced via NETCONF YANG with rogue group purging."
     },
     {
-        cidr: "192.168.20.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "NetBox HSRP",
-        domain: "lan", vlanVrf: "HSRPv2 Group 20",
+        cidr: "192.168.20.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox HSRP",
+        domain: "context", vlanVrf: "HSRPv2 Group 20",
         keyIps: "VIP: 192.168.20.1 · R1: .2",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Secondary HSRP gateway group validating priority elevation, preemption, and HSRPv2 standardization via NETCONF."
+        role: "Secondary HSRP gateway group validating priority elevation, preemption, and HSRPv2 standardization directly from NetBox."
     },
     {
-        cidr: "10.{20,30,40}.x.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "Static Routes & NAT",
-        domain: "ddi", vlanVrf: "NETCONF Static & 4-Pillar NAT",
+        cidr: "10.{20,30,40}.x.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox Static Routes & NAT",
+        domain: "wan", vlanVrf: "NETCONF Static & 4-Pillar NAT",
         keyIps: "10.20.20.0/24 · 10.30.30.0/24 (via 172.16.0.2) · 10.40.40.0/24 (Gi2)",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Declarative static routing & four-pillar NAT/PAT/Static 1:1 translation policies reconciled from NetBox Config Contexts with three-stage purge-and-rebuild."
+        role: "Declarative static routing & four-pillar NAT/PAT/Static 1:1 translation policies reconciled from NetBox Config Contexts."
     },
     {
-        cidr: "192.168.100.0/24", v6: false, repo: "automation", repoName: "Automation Engine", site: "Observability Collectors",
-        domain: "ddi", vlanVrf: "SNMP & Syslog Targets",
+        cidr: "192.168.100.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox Telemetry Context",
+        domain: "context", vlanVrf: "SNMP & Syslog Collectors",
         keyIps: "SNMP: 192.168.100.50 · Syslog: 192.168.100.60–.61",
         platform: "NetBox v4.7", platClass: "plat-netbox",
-        role: "Authorized telemetry collector endpoints enforced from NetBox Config Contexts while actively purging rogue SNMP/Syslog hosts."
-    },
-
-    // ================= 3. FORTINET FORTIGATE SD-WAN =================
-    {
-        cidr: "10.0.1.0/24", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "ISP-A MPLS Underlay",
-        domain: "wan", vlanVrf: "VRF 0 (Transport PE) · /30 Links",
-        keyIps: "HQ: .2/30 · Br1: .6/30 · Br2: .10/30 · Hub2: .14/30",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Primary low-latency MPLS underlay core partitioned into deterministic /30 edge links with inline Linux tc netem SLA testing."
-    },
-    {
-        cidr: "10.0.2.0/24", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "ISP-B Broadband Underlay",
-        domain: "wan", vlanVrf: "VRF 0 (Transport PE) · /30 Links",
-        keyIps: "HQ: .2/30 · Br1: .6/30 · Br2: .10/30 · Hub2: .14/30",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Secondary commodity broadband underlay providing Active/Active load balancing, DIA SaaS breakout, and zero-loss packet duplication."
-    },
-    {
-        cidr: "10.255.1.0/24", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "Hub 1 MPLS ADVPN Overlay",
-        domain: "wan", vlanVrf: "AS 65000 · LocPrf 200 · /32 Tunnels",
-        keyIps: "HQ Hub1: .254/32 · Br1: .2/32 · Br2: .3/32",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Primary ADVPN IKEv2 overlay subnet for BGP Route Reflection, NHRP next-hop resolution, and dynamic spoke-to-spoke shortcuts."
-    },
-    {
-        cidr: "10.255.2.0/24", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "Hub 1 Broadband ADVPN Overlay",
-        domain: "wan", vlanVrf: "AS 65000 · LocPrf 200 · /32 Tunnels",
-        keyIps: "HQ Hub1: .254/32 · Br1: .2/32 · Br2: .3/32",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Secondary Hub 1 IPsec overlay carrying duplicated VoIP packets and BFD-protected multipath BGP sessions."
-    },
-    {
-        cidr: "10.255.{3,4}.0/24", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "Hub 2 DR ADVPN Overlays",
-        domain: "wan", vlanVrf: "AS 65000 · LocPrf 100 (Standby)",
-        keyIps: "Hub2: 10.255.3.254 & .4.254 · Br1: .2 · Br2: .3",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Dual-region Disaster Recovery Hub 2 MPLS & Broadband overlays enabling autonomous failover during complete Hub 1 outage."
-    },
-    {
-        cidr: "10.255.255.0/30", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "Inter-Hub DCI Tunnel",
-        domain: "wan", vlanVrf: "Non-Client iBGP · AS 65000",
-        keyIps: "Hub 1: 10.255.255.1/30 ↔ Hub 2: 10.255.255.2/30",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Dedicated Datacenter Interconnect tunnel synchronizing BGP databases between Primary Hub 1 (RID 1.1.1.1) and DR Hub 2 (RID 4.4.4.4)."
-    },
-    {
-        cidr: "10.{10,20,30,40}.x.0/24", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "Multi-Site Corporate LANs",
-        domain: "lan", vlanVrf: "VRF 10 · RT 65000:10",
-        keyIps: "HQ: 10.10.10.1 · Br1: 10.20.20.1 · Br2: 10.30.30.1 · Hub2: 10.40.40.1",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Corporate VRF 10 LAN segments advertised across MP-BGP VPNv4 with unique per-site Route Distinguishers (RD 65000:10 / 65000:11)."
-    },
-    {
-        cidr: "10.10.20.0/24 & 10.20.30.0/24", v6: false, repo: "fortinet", repoName: "Fortinet SD-WAN", site: "Guest / IoT Isolated Segment",
-        domain: "wan", vlanVrf: "VRF 20 · VLAN 20 · RT 65000:20",
-        keyIps: "HQ: 10.10.20.0/24 (RD 65000:20) · Br1: 10.20.30.0/24 (RD 65000:21)",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        role: "Multi-VRF Guest/IoT routing table multiplexed over shared IPsec tunnels using hardware vpn-id-ipip encapsulation (100% cross-VRF isolation)."
-    },
-
-    // ================= 4. F5 BIG-IP LTM LAB =================
-    {
-        cidr: "172.16.0.0/24", v6: false, repo: "f5", repoName: "F5 BIG-IP LTM", site: "Azure East US (vnet-eastus-1)",
-        domain: "cloud", vlanVrf: "Subnet: snet-eastus-1",
-        keyIps: "Full-proxy single-arm Azure ADC lab subnet",
-        platform: "F5 TMOS 21.1", platClass: "plat-f5",
-        role: "Azure Virtual Network subnet hosting F5 BIG-IP VE, dual NGINX application servers, and high-concurrency wrk test clients."
-    },
-    {
-        cidr: "172.16.0.4/32", v6: false, repo: "f5", repoName: "F5 BIG-IP LTM", site: "F5 BIG-IP VE Primary NIC",
-        domain: "cloud", vlanVrf: "Self-IP · ipconfig1 + PIP",
-        keyIps: "Mgmt 8443/SSH · Active Health Monitors (5s/16s)",
-        platform: "F5 TMOS 21.1", platClass: "plat-f5",
-        role: "Primary BIG-IP Self-IP isolated from application egress traffic after migrating off SNAT Auto Map to dedicated SNAT pools."
-    },
-    {
-        cidr: "172.16.0.7/32", v6: false, repo: "f5", repoName: "F5 BIG-IP LTM", site: "F5 Virtual Server VIP",
-        domain: "cloud", vlanVrf: "Secondary Static NIC (Second-ipv4)",
-        keyIps: "VS-NGINX-WEB (:80) · VS-NGINX-HTTPS (:443 TLS 1.3)",
-        platform: "F5 TMOS 21.1", platClass: "plat-f5",
-        role: "Shared multi-tenant Layer 7 VIP terminating TLS 1.3, 110 µs HTTP-to-HTTPS 301 iRules, Host-based routing, and rate limits."
-    },
-    {
-        cidr: "172.16.0.10–.11/32", v6: false, repo: "f5", repoName: "F5 BIG-IP LTM", site: "F5 Dedicated SNAT Pool",
-        domain: "ddi", vlanVrf: "Azure Secondary Static NIC IPs",
-        keyIps: "SNAT-1: 172.16.0.10 · SNAT-2: 172.16.0.11",
-        platform: "F5 TMOS 21.1", platClass: "plat-f5",
-        role: "Scale-out Azure SDN-registered SNAT pool resolving one-arm asymmetric routing and preventing ephemeral port exhaustion with OneConnect."
-    },
-    {
-        cidr: "172.16.0.5–.6/32", v6: false, repo: "f5", repoName: "F5 BIG-IP LTM", site: "Backend App Pool",
-        domain: "cloud", vlanVrf: "NGINX-WEB01 / WEB02",
-        keyIps: "WEB01: .5 (Cookie 83890348) · WEB02: .6",
-        platform: "F5 TMOS 21.1", platClass: "plat-f5",
-        role: "Backend Ubuntu/NGINX HTTP & HTTPS pool members balanced via Least Connections (501 vs 499 sockets) and Cookie/Source-IP persistence."
-    },
-    {
-        cidr: "172.16.0.8–.9/32", v6: false, repo: "f5", repoName: "F5 BIG-IP LTM", site: "Test Client Nodes",
-        domain: "cloud", vlanVrf: "F5-CLIENT-01 / CLIENT-02",
-        keyIps: "CLIENT-01: 172.16.0.8 · CLIENT-02: 172.16.0.9",
-        platform: "F5 TMOS 21.1", platClass: "plat-f5",
-        role: "Dual client endpoints validating per-client Source Address Persistence pinning, L4/L7 rate clamping, and 266k+ failover requests."
-    },
-
-    // ================= 5. ROOT CAUSE ANALYSIS LAB =================
-    {
-        cidr: "10.10.10.0/24", v6: false, repo: "rca", repoName: "Root Cause Analysis", site: "Access Client LAN",
-        domain: "ddi", vlanVrf: "INC-001 · 006 · 007 · 008 · 009",
-        keyIps: "HSRP VIP: 10.10.10.1 · R1: .2 · R2: .3 · PC1: .10",
-        platform: "Cisco IOS-XE", platClass: "plat-rca",
-        role: "Primary client LAN remediated across DHCP pool mismatch, DHCP relay failure, NAT-INSIDE ACL drop, BGP prefix typo, and HSRP VIP mismatch."
-    },
-    {
-        cidr: "10.10.20.0/30", v6: false, repo: "rca", repoName: "Root Cause Analysis", site: "Core P2P Transit",
-        domain: "wan", vlanVrf: "OSPF Area 0 · INC-002 / INC-004",
-        keyIps: "R1-EDGE: 10.10.20.1/30 ↔ R2: 10.10.20.2/30",
-        platform: "Cisco IOS-XE", platClass: "plat-rca",
-        role: "Point-to-point internal routing transit link investigated for OSPF adjacency failure and MTU DBD EXSTART stalls."
-    },
-    {
-        cidr: "10.20.20.0/24", v6: false, repo: "rca", repoName: "Root Cause Analysis", site: "App & Centralized DHCP",
-        domain: "ddi", vlanVrf: "INC-003 · INC-006",
-        keyIps: "R2 DHCP Server: 10.20.20.1 · APP-SERVER1: 10.20.20.10",
-        platform: "Cisco IOS-XE", platClass: "plat-rca",
-        role: "Remote server network hosting centralized DHCP service (fixed broken ip helper-address 10.20.20.11 → 10.20.20.1) and internal apps."
-    },
-    {
-        cidr: "192.0.2.0/30", v6: false, repo: "rca", repoName: "Root Cause Analysis", site: "Edge-to-ISP WAN",
-        domain: "wan", vlanVrf: "eBGP & NAT Outside · INC-007/008",
-        keyIps: "R1-EDGE: 192.0.2.1/30 ↔ ISP-R1: 192.0.2.2/30",
-        platform: "Cisco IOS-XE", platClass: "plat-rca",
-        role: "RFC 5737 external WAN link providing PAT Overload egress (192.0.2.1) and eBGP prefix advertisement validation toward ISP."
-    },
-    {
-        cidr: "203.0.113.0/24", v6: false, repo: "rca", repoName: "Root Cause Analysis", site: "Simulated Public Internet",
-        domain: "ddi", vlanVrf: "External Target · INC-007/008",
-        keyIps: "Public Web Server: 203.0.113.10",
-        platform: "Cisco IOS-XE", platClass: "plat-rca",
-        role: "External destination used to verify NAT Overload translations and end-to-end BGP reachability after prefix remediation."
+        role: "Authorized telemetry collector endpoints defined in NetBox Config Contexts while actively purging rogue SNMP/Syslog hosts."
     }
 ];
 
 const EVIDENCE_DATA = [
+    // ================= NAUTOBOT v3 (8 CAPTURES) =================
     {
         src: "../images/ipam/nautobot-prefixes.png",
         title: "Nautobot v3 IPAM — Hierarchical Prefix Registry",
         desc: "Authoritative Nautobot IPAM prefix table tracking all 5 Meridian sites (10.10–10.50.0.0/16), 172.16.0.0/16 WAN transit links, and 10.255.0.0/16 loopbacks.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "lan",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "lan",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         projectUrl: "../projects/meridian.html#nautobot",
         githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Nautobot"
@@ -795,7 +527,7 @@ const EVIDENCE_DATA = [
         src: "../images/ipam/nautobot-ip-addresses.png",
         title: "Nautobot v3 IPAM — Managed IP Address Ledger",
         desc: "Granular IP address inventory inside Nautobot binding /30 WAN links, /24 VLAN SVIs, and /32 loopbacks to active network devices and statuses.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "lan",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "lan",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         projectUrl: "../projects/meridian.html#nautobot",
         githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Nautobot"
@@ -804,7 +536,34 @@ const EVIDENCE_DATA = [
         src: "../images/ipam/nautobot-interface-ip.png",
         title: "Nautobot Relational Model — Interface-to-IP Binding",
         desc: "Strict relational IPAM mapping linking physical and virtual Cisco interfaces to IP Address objects and device primary_ip4 attributes.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "wan",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "wan",
+        platform: "Nautobot v3", platClass: "plat-nautobot",
+        projectUrl: "../projects/meridian.html#nautobot",
+        githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Nautobot"
+    },
+    {
+        src: "../images/ipam/nautobot-prefix-api-object.png",
+        title: "Nautobot REST API — Prefix Object JSON Payload",
+        desc: "Structured Nautobot IPAM Prefix API object exposing CIDR boundaries, namespace, status, and tenant metadata to downstream automation.",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "context",
+        platform: "Nautobot v3", platClass: "plat-nautobot",
+        projectUrl: "../projects/meridian.html#nautobot",
+        githubUrl: "https://github.com/richardpateau/enterprise-network-design/blob/main/Nautobot/configuration.md"
+    },
+    {
+        src: "../images/ipam/nautobot-ip-api-object.png",
+        title: "Nautobot REST API — IP Address Object JSON Payload",
+        desc: "Machine-readable IP Address JSON response returned by pynautobot used for dynamic Jinja2 templating and drift verification.",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "context",
+        platform: "Nautobot v3", platClass: "plat-nautobot",
+        projectUrl: "../projects/meridian.html#nautobot",
+        githubUrl: "https://github.com/richardpateau/enterprise-network-design/blob/main/Nautobot/configuration.md"
+    },
+    {
+        src: "../images/ipam/nautobot-pynautobot-prefix-query.png",
+        title: "pynautobot API Client — Querying Prefixes & Platforms",
+        desc: "Python pynautobot integration pulling device platforms, types, and authoritative IPAM prefixes directly from Nautobot REST endpoints.",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "context",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         projectUrl: "../projects/meridian.html#nautobot",
         githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Nautobot"
@@ -813,7 +572,7 @@ const EVIDENCE_DATA = [
         src: "../images/ipam/nautobot-onboarding-prefixes.png",
         title: "Day-1 Zero-Touch Python IPAM Prefix Provisioning",
         desc: "Idempotent Python (pynautobot) onboarding script automatically populating all parent/child prefixes from YAML inventory across 18 devices.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "lan",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "lan",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         projectUrl: "../projects/meridian.html#automation",
         githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Automation/01-Python-NAD-Onboarding"
@@ -822,16 +581,18 @@ const EVIDENCE_DATA = [
         src: "../images/ipam/nautobot-onboarding-ips.png",
         title: "Day-1 Zero-Touch Python IP Address Population (102 IPs)",
         desc: "Post-execution Nautobot IPAM state proving automated creation and interface binding of 102 routed and management IPs in 4m 17s.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "lan",
+        repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "lan",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         projectUrl: "../projects/meridian.html#automation",
         githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Automation/01-Python-NAD-Onboarding"
     },
+
+    // ================= NETBOX v4.7 (10 CAPTURES) =================
     {
         src: "../images/ipam/netbox-vlans-sot.png",
         title: "NetBox v4.7 IPAM — Authoritative VLAN Registry",
         desc: "NetBox IPAM modeling VLANs 10–70 and 999 (NATIVE_UNUSED) as Single Source of Truth for automated switch compliance and Jinja2 drift healing.",
-        repo: "automation", repoName: "Automation Engine", domain: "lan",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
         githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/vlans-netmiko"
@@ -840,61 +601,16 @@ const EVIDENCE_DATA = [
         src: "../images/ipam/netbox-roas-interfaces.png",
         title: "NetBox v4.7 — ROAS Subinterface & Gateway IP Modeling",
         desc: "HQ-EDGE-1 modeled in NetBox with OOB Mgmt 192.168.255.10/24 and tagged 802.1Q ROAS gateways (10.10.20.1–10.10.70.1/24) pushed via RESTCONF.",
-        repo: "automation", repoName: "Automation Engine", domain: "lan",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
         githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/roas-restconf"
     },
     {
-        src: "../images/ipam/netbox-nat-config-context.png",
-        title: "NetBox Config Context — Declarative NAT/PAT & Pool Schema",
-        desc: "Structured JSON Config Context in NetBox defining dynamic NAT pools, PAT overload bindings, static 1:1 mappings, and inside/outside boundaries.",
-        repo: "automation", repoName: "Automation Engine", domain: "ddi",
-        platform: "NetBox v4.7", platClass: "plat-netbox",
-        projectUrl: "../projects/network-automation-engine.html",
-        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/nat-netconf"
-    },
-    {
-        src: "../images/ipam/netbox-hsrp-config-context.png",
-        title: "NetBox Config Context — HSRPv2 Virtual Gateway VIPs",
-        desc: "Authoritative HSRP group and Virtual IP schema (192.168.10.1 & 192.168.20.1, priorities, preemption) reconciled via NETCONF YANG with rogue group purging.",
-        repo: "automation", repoName: "Automation Engine", domain: "lan",
-        platform: "NetBox v4.7", platClass: "plat-netbox",
-        projectUrl: "../projects/network-automation-engine.html",
-        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/hsrp-netconf"
-    },
-    {
-        src: "../images/ipam/netbox-static-routing-context.png",
-        title: "NetBox Config Context — Declarative Static Route Prefixes",
-        desc: "NetBox JSON source of truth defining recursive, directly connected, and fully specified static prefixes (10.20.20–10.40.40.0/24) and next-hop gateways.",
-        repo: "automation", repoName: "Automation Engine", domain: "wan",
-        platform: "NetBox v4.7", platClass: "plat-netbox",
-        projectUrl: "../projects/network-automation-engine.html",
-        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/static-routing-netconf"
-    },
-    {
-        src: "../images/ipam/netbox-ospf-config-context.png",
-        title: "NetBox Config Context — OSPF Process & Router ID Baseline",
-        desc: "Declarative OSPF control-plane parameters in NetBox driving RESTCONF/YANG validation, automated wildcard mask calculation, and Area 0 advertisements.",
-        repo: "automation", repoName: "Automation Engine", domain: "wan",
-        platform: "NetBox v4.7", platClass: "plat-netbox",
-        projectUrl: "../projects/network-automation-engine.html",
-        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/ospf-restconf"
-    },
-    {
-        src: "../images/ipam/netbox-ospf-process-id.png",
-        title: "NetBox Custom Fields — OSPF Process & Tag Classification",
-        desc: "NetBox custom fields and interface tags linking IPAM interface subnets directly into dynamic OSPF routing process and area definitions.",
-        repo: "automation", repoName: "Automation Engine", domain: "wan",
-        platform: "NetBox v4.7", platClass: "plat-netbox",
-        projectUrl: "../projects/network-automation-engine.html",
-        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/ospf-restconf"
-    },
-    {
         src: "../images/ipam/netbox-access-ports-vlans.png",
         title: "NetBox IPAM — Untagged Access Port VLAN Bindings",
         desc: "Authoritative switchport-to-VLAN access mappings in NetBox enforcing untagged broadcast domain membership and recovering from VLAN 1 drift.",
-        repo: "automation", repoName: "Automation Engine", domain: "lan",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
         githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/access-ports-netmiko"
@@ -903,100 +619,64 @@ const EVIDENCE_DATA = [
         src: "../images/ipam/netbox-trunk-ports-vlans.png",
         title: "NetBox IPAM — 802.1Q Trunk Allowed VLAN Whitelists",
         desc: "NetBox interface schema defining tagged 802.1Q trunk whitelists to eliminate unauthorized VLAN pruning or trunk hijack drift across switches.",
-        repo: "automation", repoName: "Automation Engine", domain: "lan",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
         githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/trunk_ports-netmiko"
     },
     {
+        src: "../images/ipam/netbox-hsrp-config-context.png",
+        title: "NetBox Config Context — HSRPv2 Virtual Gateway VIPs",
+        desc: "Authoritative HSRP group and Virtual IP schema (192.168.10.1 & 192.168.20.1, priorities, preemption) reconciled via NETCONF YANG with rogue group purging.",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "context",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/hsrp-netconf"
+    },
+    {
+        src: "../images/ipam/netbox-static-routing-context.png",
+        title: "NetBox Config Context — Declarative Static Route Prefixes",
+        desc: "NetBox JSON source of truth defining recursive, directly connected, and fully specified static prefixes (10.20.20–10.40.40.0/24) and next-hop gateways.",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "wan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/static-routing-netconf"
+    },
+    {
+        src: "../images/ipam/netbox-ospf-config-context.png",
+        title: "NetBox Config Context — OSPF Process & Router ID Baseline",
+        desc: "Declarative OSPF control-plane parameters in NetBox driving RESTCONF/YANG validation, automated wildcard mask calculation, and Area 0 advertisements.",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "wan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/ospf-restconf"
+    },
+    {
+        src: "../images/ipam/netbox-ospf-process-id.png",
+        title: "NetBox Custom Fields — OSPF Process & Tag Classification",
+        desc: "NetBox custom fields and interface tags linking IPAM interface subnets directly into dynamic OSPF routing process and area definitions.",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "wan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/ospf-restconf"
+    },
+    {
+        src: "../images/ipam/netbox-nat-config-context.png",
+        title: "NetBox Config Context — Declarative NAT/PAT & Pool Schema",
+        desc: "Structured JSON Config Context in NetBox defining dynamic NAT pools, PAT overload bindings, static 1:1 mappings, and inside/outside boundaries.",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "context",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/nat-netconf"
+    },
+    {
         src: "../images/ipam/netbox-syslog-config-context.png",
         title: "NetBox Config Context — Centralized Telemetry Collector IPs",
         desc: "Authorized Syslog collector endpoints (192.168.100.60–.61) and Loopback0 source bindings modeled in NetBox with automated rogue collector purging.",
-        repo: "automation", repoName: "Automation Engine", domain: "ddi",
+        repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "context",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
         githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/syslog-netmiko"
-    },
-    {
-        src: "../images/ipam/azure-vnet-subnets.png",
-        title: "Azure VNet 10.200.0.0/16 — Multi-Tier Subnetting",
-        desc: "Meridian-Azure-VNet segmented into Azure-Apps (10.200.10.0/24), Azure-Infrastructure (10.200.20.0/24), and GatewaySubnet (10.200.255.0/27).",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "cloud",
-        platform: "Azure VNet", platClass: "plat-azure",
-        projectUrl: "../projects/meridian.html#cloud",
-        githubUrl: "https://github.com/richardpateau/enterprise-network-design/blob/main/Azure/02-Networking/subnets.md"
-    },
-    {
-        src: "../images/ipam/windows-dhcp-scopes.png",
-        title: "Windows Server DDI — Centralized Multi-VLAN DHCP Scopes",
-        desc: "Active IPv4 scopes on meridian-dc1.meridian.local serving HQ VLANs 10, 20, 40, and 60 across routed boundaries via Cisco ip helper-address.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "ddi",
-        platform: "Windows DDI", platClass: "plat-ddi",
-        projectUrl: "../projects/meridian.html#windows",
-        githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Windows/01-DHCP"
-    },
-    {
-        src: "../images/ipam/windows-dns-zones.png",
-        title: "Windows Server DDI — Forward & Reverse (PTR) DNS Zones",
-        desc: "Active Directory-integrated DNS infrastructure managing A and PTR records across meridian.local and verified from Windows and Alpine Linux hosts.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "ddi",
-        platform: "Windows DDI", platClass: "plat-ddi",
-        projectUrl: "../projects/meridian.html#windows",
-        githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Windows/02-DNS-GPO"
-    },
-    {
-        src: "../images/ipam/ipv6-stateful-dhcpv6.png",
-        title: "Dual-Stack IPv6 — Stateful DHCPv6 Pool (2001:DB8:10:30::/64)",
-        desc: "Site-coded IPv6 addressing with M-flag + no-autoconfig Stateful DHCPv6 pool (MERIDIAN-STATEFUL-VLAN30) alongside SLAAC and branch DHCPv6 relay.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "ipv6",
-        platform: "IPv6 Dual-Stack", platClass: "plat-ipv6",
-        projectUrl: "../projects/meridian.html#ipv6",
-        githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/IPv6%20(Dual-Stack)"
-    },
-    {
-        src: "../images/ipam/asa-vpn-address-pools.png",
-        title: "Cisco ASA — Remote Access AnyConnect IP Address Pool",
-        desc: "Dedicated Meridian-VPN-Pool (10.60.0.100–10.60.0.199/24) configured on Cisco ASA for Entra ID SAML SSO remote client address assignment.",
-        repo: "enterprise", repoName: "Enterprise Network", domain: "ddi",
-        platform: "Windows DDI", platClass: "plat-ddi",
-        projectUrl: "../projects/meridian.html#vpn",
-        githubUrl: "https://github.com/richardpateau/enterprise-network-design/tree/main/Remote-Access-VPN"
-    },
-    {
-        src: "../images/ipam/fortinet-vrf-bgp-vpnv4.png",
-        title: "Fortinet SD-WAN — MP-BGP VPNv4 Multi-VRF Prefix Isolation",
-        desc: "BGP VPNv4 table confirming separate Route Distinguishers and Route Targets isolating Corporate VRF 10 (RT 65000:10) from Guest VRF 20 over 10.255.x.x overlays.",
-        repo: "fortinet", repoName: "Fortinet SD-WAN", domain: "wan",
-        platform: "FortiOS SD-WAN", platClass: "plat-fortinet",
-        projectUrl: "../projects/fortinet-fortigate-sdwan.html",
-        githubUrl: "https://github.com/richardpateau/fortinet-sd-wan/tree/main/09-multi-vrf-segmentation"
-    },
-    {
-        src: "../images/ipam/f5-azure-nic-snat-ips.png",
-        title: "F5 BIG-IP LTM — Azure Multi-IP NIC (VIP, Self-IP & SNAT Pool)",
-        desc: "Azure SDN NIC IP configurations mapping Self-IP 172.16.0.4, Virtual Server VIP 172.16.0.7, and dedicated egress SNAT pool 172.16.0.10–.11.",
-        repo: "f5", repoName: "F5 BIG-IP LTM", domain: "cloud",
-        platform: "F5 TMOS 21.1", platClass: "plat-f5",
-        projectUrl: "../projects/f5-big-ip-ltm.html",
-        githubUrl: "https://github.com/richardpateau/F5-BIGIP-LTM-Lab/tree/main/04-snat"
-    },
-    {
-        src: "../images/ipam/rca-dhcp-relay-bindings.png",
-        title: "RCA Lab (INC-006) — DHCP Relay Lease Binding Verification",
-        desc: "Post-remediation Cisco IOS DHCP binding table on remote server R2 (10.20.20.1) confirming dynamic lease allocation for 10.10.10.0/24 after helper fix.",
-        repo: "rca", repoName: "Root Cause Analysis", domain: "ddi",
-        platform: "Cisco IOS-XE", platClass: "plat-rca",
-        projectUrl: "../evidence/inc-006-dhcp-relay.html",
-        githubUrl: "https://github.com/richardpateau/root-cause-analysis-lab/tree/main/incidents/INC-006-DHCP-Relay-Failure"
-    },
-    {
-        src: "../images/ipam/rca-nat-translations.png",
-        title: "RCA Lab (INC-007) — Verified NAT/PAT Overload Translation Table",
-        desc: "Live R1-EDGE NAT translation table proving LAN host 10.10.10.10 translating to external WAN IP 192.0.2.1 toward 203.0.113.10 post ACL remediation.",
-        repo: "rca", repoName: "Root Cause Analysis", domain: "ddi",
-        platform: "Cisco IOS-XE", platClass: "plat-rca",
-        projectUrl: "../evidence/inc-007-nat-pat.html",
-        githubUrl: "https://github.com/richardpateau/root-cause-analysis-lab/tree/main/incidents/INC-007-NAT-Translation-Failure"
     }
 ];
 
@@ -1028,13 +708,12 @@ function matchesFilters(item, query) {
 function renderAll() {
     const q = searchInput.value.trim().toLowerCase();
 
-    // 1. Render Prefix Registry Table
     const filteredPrefixes = PREFIX_DATA.filter(p => matchesFilters(p, q));
     ipamTableBody.innerHTML = "";
     filteredPrefixes.forEach(p => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-            <td><span class="cidr ${p.v6 ? "v6" : ""}">${p.cidr}</span></td>
+            <td><span class="cidr">${p.cidr}</span></td>
             <td><span class="repo-chip">${p.repoName}</span><span class="site-sub">${p.site}</span></td>
             <td class="mono-sub">${p.vlanVrf}</td>
             <td class="mono-sub">${p.keyIps}</td>
@@ -1047,7 +726,6 @@ function renderAll() {
     registryCard.style.display = filteredPrefixes.length ? "block" : "none";
     emptyTableState.classList.toggle("visible", filteredPrefixes.length === 0);
 
-    // 2. Render Visual Evidence Grid
     visibleEvidence = EVIDENCE_DATA.filter(ev => matchesFilters(ev, q));
     evidenceGrid.innerHTML = "";
     visibleEvidence.forEach((ev, idx) => {
@@ -1177,16 +855,18 @@ document.addEventListener("keydown", e => {
     else if (e.key === "ArrowRight") stepLightbox(1);
 });
 
-// Support deep links like ipam.html?project=enterprise or ipam.html?domain=ipv6
+// Support deep links like ipam.html?project=nautobot or ipam.html?project=netbox
 function applyUrlState() {
     const params = new URLSearchParams(window.location.search);
     const proj = params.get("project");
-    const dom = params.get("domain");
-    if (proj && ["enterprise", "automation", "fortinet", "f5", "rca"].includes(proj)) {
-        activeProject = proj;
-        document.querySelectorAll("#projectFilters .pill").forEach(b => b.classList.toggle("active", b.dataset.project === proj));
+    const alias = { enterprise: "nautobot", automation: "netbox" };
+    const normalized = alias[proj] || proj;
+    if (normalized && ["nautobot", "netbox"].includes(normalized)) {
+        activeProject = normalized;
+        document.querySelectorAll("#projectFilters .pill").forEach(b => b.classList.toggle("active", b.dataset.project === normalized));
     }
-    if (dom && ["lan", "ipv6", "wan", "cloud", "ddi"].includes(dom)) {
+    const dom = params.get("domain");
+    if (dom && ["lan", "wan", "context"].includes(dom)) {
         activeDomain = dom;
         document.querySelectorAll("#domainFilters .pill").forEach(b => b.classList.toggle("active", b.dataset.domain === dom));
     }
