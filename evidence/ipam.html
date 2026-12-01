@@ -169,7 +169,7 @@
         <a class="back-link" href="../index.html#proof">← Back to Proof of Skills</a>
         <div>
             <a href="#registry">Prefix Registry</a>
-            <a href="#evidence">Visual Proof (17)</a>
+            <a href="#evidence">Visual Proof (24)</a>
             <a href="#repos">Architecture by Repo</a>
         </div>
     </div>
@@ -208,7 +208,7 @@
             <span>SSoT Platforms (NetBox · Nautobot)</span>
         </div>
         <div class="stat-box">
-            <b>17</b>
+            <b id="statTotalCaptures">24</b>
             <span>IPAM &amp; DDI Evidence Captures</span>
         </div>
     </div>
@@ -285,7 +285,7 @@
     <section id="evidence" class="block-section">
         <div class="section-head">
             <div>
-                <h2>SSoT, IPAM &amp; DDI Visual Evidence (17 Captures)</h2>
+                <h2>SSoT, IPAM &amp; DDI Visual Evidence (24 Captures)</h2>
                 <p>Click any screenshot to inspect full-resolution Nautobot/NetBox IPAM views, Day-1 automated prefix onboarding, Azure VNet allocations, Windows DHCP/DNS zones, IPv6 DHCPv6 pools, MP-BGP VRFs, and F5 SNAT NICs.</p>
             </div>
         </div>
@@ -855,6 +855,69 @@ const EVIDENCE_DATA = [
         githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/nat-netconf"
     },
     {
+        src: "../images/ipam/netbox-hsrp-config-context.png",
+        title: "NetBox Config Context — HSRPv2 Virtual Gateway VIPs",
+        desc: "Authoritative HSRP group and Virtual IP schema (192.168.10.1 & 192.168.20.1, priorities, preemption) reconciled via NETCONF YANG with rogue group purging.",
+        repo: "automation", repoName: "Automation Engine", domain: "lan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/hsrp-netconf"
+    },
+    {
+        src: "../images/ipam/netbox-static-routing-context.png",
+        title: "NetBox Config Context — Declarative Static Route Prefixes",
+        desc: "NetBox JSON source of truth defining recursive, directly connected, and fully specified static prefixes (10.20.20–10.40.40.0/24) and next-hop gateways.",
+        repo: "automation", repoName: "Automation Engine", domain: "wan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/static-routing-netconf"
+    },
+    {
+        src: "../images/ipam/netbox-ospf-config-context.png",
+        title: "NetBox Config Context — OSPF Process & Router ID Baseline",
+        desc: "Declarative OSPF control-plane parameters in NetBox driving RESTCONF/YANG validation, automated wildcard mask calculation, and Area 0 advertisements.",
+        repo: "automation", repoName: "Automation Engine", domain: "wan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/ospf-restconf"
+    },
+    {
+        src: "../images/ipam/netbox-ospf-process-id.png",
+        title: "NetBox Custom Fields — OSPF Process & Tag Classification",
+        desc: "NetBox custom fields and interface tags linking IPAM interface subnets directly into dynamic OSPF routing process and area definitions.",
+        repo: "automation", repoName: "Automation Engine", domain: "wan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/ospf-restconf"
+    },
+    {
+        src: "../images/ipam/netbox-access-ports-vlans.png",
+        title: "NetBox IPAM — Untagged Access Port VLAN Bindings",
+        desc: "Authoritative switchport-to-VLAN access mappings in NetBox enforcing untagged broadcast domain membership and recovering from VLAN 1 drift.",
+        repo: "automation", repoName: "Automation Engine", domain: "lan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/access-ports-netmiko"
+    },
+    {
+        src: "../images/ipam/netbox-trunk-ports-vlans.png",
+        title: "NetBox IPAM — 802.1Q Trunk Allowed VLAN Whitelists",
+        desc: "NetBox interface schema defining tagged 802.1Q trunk whitelists to eliminate unauthorized VLAN pruning or trunk hijack drift across switches.",
+        repo: "automation", repoName: "Automation Engine", domain: "lan",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/trunk_ports-netmiko"
+    },
+    {
+        src: "../images/ipam/netbox-syslog-config-context.png",
+        title: "NetBox Config Context — Centralized Telemetry Collector IPs",
+        desc: "Authorized Syslog collector endpoints (192.168.100.60–.61) and Loopback0 source bindings modeled in NetBox with automated rogue collector purging.",
+        repo: "automation", repoName: "Automation Engine", domain: "ddi",
+        platform: "NetBox v4.7", platClass: "plat-netbox",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine/tree/main/Feature%20Execution%20Walkthrough/syslog-netmiko"
+    },
+    {
         src: "../images/ipam/azure-vnet-subnets.png",
         title: "Azure VNet 10.200.0.0/16 — Multi-Tier Subnetting",
         desc: "Meridian-Azure-VNet segmented into Azure-Apps (10.200.10.0/24), Azure-Infrastructure (10.200.20.0/24), and GatewaySubnet (10.200.255.0/27).",
@@ -951,6 +1014,7 @@ const searchInput = document.getElementById("searchInput");
 const visiblePrefixCount = document.getElementById("visiblePrefixCount");
 const visibleEvidenceCount = document.getElementById("visibleEvidenceCount");
 document.getElementById("statTotalPrefixes").textContent = PREFIX_DATA.length;
+document.getElementById("statTotalCaptures").textContent = EVIDENCE_DATA.length;
 
 function matchesFilters(item, query) {
     const okProj = activeProject === "all" || item.repo === activeProject;
