@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Richard Pateau | Network Architecture, Packet-Flow & Workflow Diagrams: 92 custom Microsoft Visio, Draw.io, and Lucidchart diagrams across Enterprise Networking, Fortinet SD-WAN, F5 BIG-IP LTM, and NetDevOps Automation.">
+<title>Architecture &amp; Network Diagrams | Richard Pateau</title>
+<style>
+    :root{
+        --accent:#0d9488;
+        --accent-dark:#0f766e;
+        --accent-tint:#f0fdfa;
+        --ink:#1f2937;
+        --sub:#5b6472;
+        --bg:#f5f7fa;
+        --line:#e5e7eb;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;scroll-padding-top:76px;}
+    body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+
+    /* ---------- nav ---------- */
+    nav{background:#fff;padding:15px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;}
+    nav .container{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
+    nav a{color:#374151;text-decoration:none;font-weight:700;font-size:13.5px;margin-right:18px;}
+    nav a:last-child{margin-right:0;}
+    nav a:hover{color:var(--accent);}
+    nav .back-link{color:var(--accent);margin-right:0;}
+
+    /* ---------- header ---------- */
+    header{background:#fff;padding:54px 20px 42px;border-bottom:1px solid var(--line);}
+    header .container{max-width:1160px;margin:auto;}
+    .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px;}
+    header h1{font-size:36px;font-weight:700;margin-bottom:14px;line-height:1.2;max-width:860px;}
+    header .subtitle{color:var(--sub);font-size:16.5px;max-width:820px;margin-bottom:24px;}
+    .tag-row{display:flex;gap:10px;flex-wrap:wrap;}
+    .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;}
+    .badge.live{background:var(--accent-tint);color:var(--accent-dark);border:1px solid rgba(13,148,136,.22);}
+    .badge.tech{background:#eef2f6;color:#374151;}
+
+    /* ---------- main ---------- */
+    main{max-width:1160px;margin:auto;padding:42px 20px 64px;}
+
+    /* ---------- stats ---------- */
+    .stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px;}
+    .stat-box{background:#fff;padding:20px;border-radius:10px;border:1px solid var(--line);border-top:3px solid var(--accent);text-align:center;}
+    .stat-box b{display:block;font-size:28px;color:var(--accent);font-weight:700;line-height:1.2;margin-bottom:4px;}
+    .stat-box span{color:var(--sub);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;}
+
+    /* ---------- controls / filter bar ---------- */
+    .controls{background:#fff;padding:20px 22px;border-radius:10px;border:1px solid var(--line);margin-bottom:36px;display:flex;flex-direction:column;gap:14px;}
+    .controls-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+    .filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+    .filter-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);margin-right:4px;}
+    .pill{background:#f3f4f6;color:#374151;border:1px solid var(--line);padding:7px 13px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s ease;}
+    .pill:hover{border-color:var(--accent);color:var(--accent-dark);}
+    .pill.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+    .search-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:240px;max-width:380px;}
+    .search-input{width:100%;padding:8px 13px;border:1px solid #d1d5db;border-radius:8px;font-size:13.5px;color:var(--ink);outline:none;}
+    .search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,148,136,.12);}
+    .results-meta{font-size:13px;color:var(--sub);}
+    .results-meta b{color:var(--ink);}
+
+    /* ---------- sections ---------- */
+    .repo-section{margin-bottom:56px;}
+    .repo-section.hidden{display:none;}
+    .repo-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:16px;}
+    .repo-header h2{font-size:26px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+    .repo-header p{color:var(--sub);font-size:14.5px;max-width:740px;}
+    .repo-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+    .button{display:inline-block;color:var(--accent);text-decoration:none;font-size:13.5px;font-weight:700;border-bottom:1.5px solid var(--accent);padding-bottom:1px;}
+    .button:hover{color:var(--accent-dark);border-bottom-color:var(--accent-dark);}
+    .button.secondary{color:#6b7280;border-bottom-color:#6b7280;}
+    .button.secondary:hover{color:#374151;border-bottom-color:#374151;}
+
+    .sub-group-title{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700;margin:26px 0 14px;display:flex;align-items:center;gap:10px;}
+    .sub-group-title::after{content:"";flex:1;height:1px;background:var(--line);}
+    .sub-group.hidden{display:none;}
+
+    /* ---------- diagram cards ---------- */
+    .diagram-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;}
+    .diagram-card{background:#fff;border-radius:10px;border:1px solid var(--line);border-top:3px solid var(--accent);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer;}
+    .diagram-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.08);}
+    .diagram-card.hidden{display:none;}
+    .diagram-card.featured{grid-column:span 2;}
+    .diagram-thumb{width:100%;height:215px;background:#fff;border-bottom:1px solid #eef0f2;padding:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .diagram-card.featured .diagram-thumb{height:290px;}
+    .diagram-thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .2s ease;}
+    .diagram-card:hover .diagram-thumb img{transform:scale(1.025);}
+    .zoom-hint{position:absolute;right:10px;bottom:10px;background:rgba(17,24,39,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;opacity:0;transition:opacity .15s ease;pointer-events:none;}
+    .diagram-card:hover .zoom-hint{opacity:1;}
+    .diagram-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1;}
+    .card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+    .domain-tag{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;}
+    .tool-badge{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase;}
+    .tool-visio{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+    .tool-drawio{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;}
+    .tool-lucid{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;}
+    .diagram-body h3{font-size:15.5px;line-height:1.35;color:var(--ink);margin-bottom:6px;}
+    .diagram-body p{font-size:13.5px;color:var(--sub);line-height:1.5;margin-bottom:0;}
+
+    /* ---------- empty state ---------- */
+    .empty-state{display:none;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:42px 20px;text-align:center;color:var(--sub);margin-bottom:40px;}
+    .empty-state.visible{display:block;}
+    .empty-state button{margin-top:14px;background:var(--accent);color:#fff;border:none;padding:9px 18px;border-radius:6px;font-weight:700;cursor:pointer;}
+    .empty-state button:hover{background:var(--accent-dark);}
+
+    /* ---------- lightbox ---------- */
+    .lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.93);align-items:center;justify-content:center;padding:24px;}
+    .lightbox.active{display:flex;}
+    .lb-dialog{max-width:94vw;max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
+    .lb-stage{background:#fff;border-radius:8px;padding:14px;max-width:90vw;max-height:74vh;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.45);overflow:auto;}
+    .lb-stage img{max-width:86vw;max-height:70vh;width:auto;height:auto;object-fit:contain;display:block;}
+    .lb-info{color:#fff;text-align:center;max-width:820px;}
+    .lb-info h3{font-size:18px;margin-bottom:4px;color:#fff;}
+    .lb-info p{font-size:13.5px;color:#cbd5e1;margin-bottom:10px;}
+    .lb-actions{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px;}
+    .lb-actions a{color:#5eead4;text-decoration:none;font-weight:700;border-bottom:1px solid rgba(94,234,212,.5);}
+    .lb-actions a:hover{color:#99f6e4;border-bottom-color:#99f6e4;}
+    .lb-counter{color:#94a3b8;font-size:12.5px;font-weight:700;}
+    .lb-close{position:fixed;top:16px;right:24px;background:rgba(255,255,255,.12);color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:26px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;}
+    .lb-close:hover{background:rgba(255,255,255,.24);}
+    .lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+    .lb-nav:hover{background:rgba(255,255,255,.28);}
+    .lb-prev{left:18px;}
+    .lb-next{right:18px;}
+
+    footer{background:#111827;color:#fff;text-align:center;padding:30px;}
+
+    @media (max-width:820px){
+        .diagram-card.featured{grid-column:span 1;}
+        .diagram-card.featured .diagram-thumb{height:215px;}
+        header h1{font-size:28px;}
+        .lb-nav{display:none;}
+    }
+    @media (max-width:600px){
+        .diagram-grid{grid-template-columns:1fr;}
+        .stats-bar{grid-template-columns:1fr 1fr;}
+        .search-wrap{max-width:none;}
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="container">
+        <a class="back-link" href="../index.html#proof">← Back to Proof of Skills</a>
+        <div>
+            <a href="#enterprise">Enterprise Network</a>
+            <a href="#fortinet">Fortinet SD-WAN</a>
+            <a href="#f5">F5 BIG-IP LTM</a>
+            <a href="#automation">Automation Engine</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <div class="kicker">Proof of Skills · Technical Documentation &amp; Architecture</div>
+        <h1>Network Architecture, Packet-Flow &amp; Workflow Diagrams</h1>
+        <p class="subtitle">
+            Every enterprise network, SD-WAN fabric, load-balancing topology, and NetDevOps automation pipeline I build is documented visually. Browse 92 custom-authored diagrams created in Microsoft Visio, Draw.io, and Lucidchart spanning Layer 2 through Layer 7.
+        </p>
+        <div class="tag-row">
+            <span class="badge live">92 Custom Diagrams</span>
+            <span class="badge tech">Microsoft Visio</span>
+            <span class="badge tech">Draw.io</span>
+            <span class="badge tech">Lucidchart</span>
+            <span class="badge tech">Click Any Diagram to Enlarge</span>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <div class="stats-bar">
+        <div class="stat-box">
+            <b>92</b>
+            <span>Authored Diagrams</span>
+        </div>
+        <div class="stat-box">
+            <b>4</b>
+            <span>Engineering Repositories</span>
+        </div>
+        <div class="stat-box">
+            <b>3</b>
+            <span>Tools (Visio · Draw.io · Lucidchart)</span>
+        </div>
+        <div class="stat-box">
+            <b>L2 – L7</b>
+            <span>Routing · Security · ADC · NetDevOps</span>
+        </div>
+    </div>
+
+    <!-- FILTER & SEARCH CONTROLS -->
+    <div class="controls" aria-label="Filter diagrams">
+        <div class="controls-row">
+            <div class="filter-group" id="projectFilters">
+                <span class="filter-label">Project:</span>
+                <button class="pill active" data-project="all">All (92)</button>
+                <button class="pill" data-project="enterprise">Enterprise Network (45)</button>
+                <button class="pill" data-project="automation">Automation Engine (18)</button>
+                <button class="pill" data-project="fortinet">Fortinet SD-WAN (16)</button>
+                <button class="pill" data-project="f5">F5 BIG-IP LTM (13)</button>
+            </div>
+            <div class="search-wrap">
+                <input id="searchInput" class="search-input" type="search" placeholder="Search protocols, tools, modules (e.g. BGP, TLS, ADVPN, ISE)...">
+            </div>
+        </div>
+        <div class="controls-row">
+            <div class="filter-group" id="toolFilters">
+                <span class="filter-label">Tool:</span>
+                <button class="pill active" data-tool="all">All Tools</button>
+                <button class="pill" data-tool="Visio">Microsoft Visio</button>
+                <button class="pill" data-tool="Draw.io">Draw.io</button>
+                <button class="pill" data-tool="Lucidchart">Lucidchart</button>
+            </div>
+            <div class="results-meta">Showing <b id="visibleCount">92</b> of 92 diagrams</div>
+        </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        <p>No diagrams match your current filter and search criteria.</p>
+        <button id="resetFiltersBtn" type="button">Reset Filters</button>
+    </div>
+
+    <!-- GALLERY CONTAINER (POPULATED BY SCRIPT FOR CLEAN DATA-DRIVEN RENDERING) -->
+    <div id="galleryRoot"></div>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Diagram viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close viewer">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous diagram">&#8249;</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next diagram">&#8250;</button>
+    <div class="lb-dialog">
+        <div class="lb-stage">
+            <img id="lbImage" src="" alt="">
+        </div>
+        <div class="lb-info">
+            <h3 id="lbTitle"></h3>
+            <p id="lbDesc"></p>
+            <div class="lb-actions">
+                <span class="lb-counter" id="lbCounter"></span>
+                <a id="lbRawLink" href="#" target="_blank" rel="noopener">Open Full Image ↗</a>
+                <a id="lbProjectLink" href="#">View Project Page →</a>
+                <a id="lbGithubLink" href="#" target="_blank" rel="noopener">GitHub Source ↗</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Richard Pateau | Network Engineering Portfolio</p>
+</footer>
+
+<script>
+const REPOS = [
+    {
+        id: "enterprise",
+        title: "Meridian Financial Services — Enterprise Network Design",
+        subtitle: "45 Microsoft Visio and Draw.io diagrams documenting a 5-site enterprise infrastructure across Routing, Cisco ASA HA, ISE 802.1X NAC, Hybrid Azure Cloud, Wireless, SIEM Observability, Automation, and Windows Services.",
+        projectUrl: "../projects/meridian.html",
+        githubUrl: "https://github.com/richardpateau/enterprise-network-design",
+        groups: [
+            {
+                name: "Core Topology & Routing (6)",
+                items: [
+                    { src: "../images/diagrams/enterprise/enterprise-master-topology.png", title: "Master 5-Site Enterprise Network Architecture", tag: "Core Topology", tool: "Visio", featured: true, desc: "Full logical topology spanning New York HQ, Chicago, Dallas, Miami, Ashburn DR, Dual-ISP eBGP edge, ASA HA firewalls, and Hybrid Azure connectivity." },
+                    { src: "../images/diagrams/enterprise/routing-overview.png", title: "Multi-Site Enterprise Routing Overview", tag: "Routing", tool: "Visio", desc: "End-to-end Layer 3 routing domains interconnecting OSPF areas, eBGP WAN peering, and site gateway redundancy." },
+                    { src: "../images/diagrams/enterprise/ospf-multi-area.png", title: "Multi-Area OSPF Architecture", tag: "OSPF", tool: "Visio", desc: "Hierarchical Area 0 backbone with regional stub and standard areas across HQ, branch offices, and DR." },
+                    { src: "../images/diagrams/enterprise/bgp-dual-isp-peering.png", title: "Dual-ISP eBGP Edge Peering", tag: "BGP", tool: "Visio", desc: "Redundant internet edge architecture with primary and backup ISP eBGP peering and failover routing." },
+                    { src: "../images/diagrams/enterprise/bgp-path-manipulation.png", title: "BGP Path Selection & Route Manipulation", tag: "BGP", tool: "Visio", desc: "Outbound Local Preference and inbound AS-Path prepending traffic engineering across dual ISP links." },
+                    { src: "../images/diagrams/enterprise/hsrp-gateway-redundancy.png", title: "HSRP Active/Standby Gateway Redundancy", tag: "HSRP", tool: "Visio", desc: "First-hop redundancy using HSRP priority, preemption, and uplink IP SLA tracking for sub-second gateway failover." }
+                ]
+            },
+            {
+                name: "Perimeter Security & VPN (5)",
+                items: [
+                    { src: "../images/diagrams/enterprise/asa-ha-firewall.png", title: "Cisco ASA Active/Standby HA Firewall", tag: "Firewall HA", tool: "Visio", desc: "Stateful Active/Standby ASA perimeter design with dedicated failover/state links and DMZ zone segmentation." },
+                    { src: "../images/diagrams/enterprise/site-to-site-vpn.png", title: "Site-to-Site IPsec VPN Topology", tag: "IPsec VPN", tool: "Visio", desc: "Encrypted IKEv2/IPsec tunnel architecture connecting remote branch sites to HQ edge security appliances." },
+                    { src: "../images/diagrams/enterprise/site-to-site-vpn-flow.png", title: "Site-to-Site IPsec Packet Flow", tag: "IPsec VPN", tool: "Visio", desc: "Step-by-step encryption, encapsulation, and Phase 1/Phase 2 tunnel negotiation flow across untrusted WAN." },
+                    { src: "../images/diagrams/enterprise/remote-access-vpn.png", title: "Remote Access VPN Architecture", tag: "Remote Access", tool: "Visio", desc: "Client-to-site AnyConnect remote access deployment integrated with perimeter firewall and internal identity." },
+                    { src: "../images/diagrams/enterprise/remote-access-vpn-flow.png", title: "Remote Access Authentication & Split-Tunnel Flow", tag: "Remote Access", tool: "Visio", desc: "Authentication handshake, address pool assignment, and split-tunnel routing decision path for remote engineers." }
+                ]
+            },
+            {
+                name: "Cisco ISE & Identity / Zero Trust (5)",
+                items: [
+                    { src: "../images/diagrams/enterprise/ise-architecture.png", title: "Cisco ISE Enterprise NAC Architecture", tag: "Cisco ISE", tool: "Visio", desc: "Centralized Identity Services Engine policy enforcement architecture across campus access switches and wireless." },
+                    { src: "../images/diagrams/enterprise/ise-ad-radius.png", title: "Active Directory & RADIUS Integration", tag: "RADIUS / AD", tool: "Visio", desc: "Authentication pipeline bridging network access devices (NADs), Cisco ISE RADIUS, and Windows Active Directory." },
+                    { src: "../images/diagrams/enterprise/ise-8021x-nac.png", title: "802.1X EAP-TLS & Dynamic VLAN Assignment", tag: "802.1X NAC", tool: "Visio", desc: "Supplicant, authenticator, and authentication server message flow enforcing dynamic VLAN and dACL policies." },
+                    { src: "../images/diagrams/enterprise/ise-guest-portal.png", title: "Captive Portal Guest Access Architecture", tag: "Guest Access", tool: "Visio", desc: "Central Web Authentication (CWA) redirect flow isolating guest endpoints into a restricted DMZ VLAN." },
+                    { src: "../images/diagrams/enterprise/ise-tacacs-rbac.png", title: "TACACS+ Device Administration RBAC", tag: "TACACS+", tool: "Visio", desc: "AAA command authorization and accounting workflow separating Tier-1 read-only operators from full network admins." }
+                ]
+            },
+            {
+                name: "Hybrid Cloud — Microsoft Azure (8)",
+                items: [
+                    { src: "../images/diagrams/enterprise/azure-hybrid-architecture.png", title: "Microsoft Azure Hybrid Cloud Architecture", tag: "Azure Cloud", tool: "Visio", desc: "End-to-end hybrid network linking on-premises enterprise sites to Azure Virtual Network tiers via VPN Gateway." },
+                    { src: "../images/diagrams/enterprise/azure-site-to-site-vpn.png", title: "On-Premises to Azure Route-Based IPsec VPN", tag: "Azure VPN", tool: "Visio", desc: "High-level IKEv2 route-based site-to-site tunnel architecture between HQ edge and Azure VNet Gateway." },
+                    { src: "../images/diagrams/enterprise/azure-bgp-routing.png", title: "Azure Dynamic BGP Route Propagation (ASN 65515)", tag: "Azure BGP", tool: "Visio", desc: "Dynamic eBGP route exchange across IPsec VTI advertising on-premises prefixes and Azure VNet address spaces." },
+                    { src: "../images/diagrams/enterprise/azure-application-server.png", title: "Azure Application Server Subnet Design", tag: "Azure App Tier", tool: "Draw.io", desc: "Segmented cloud application tier architecture detailing private addressing, subnet isolation, and backend reachability." },
+                    { src: "../images/diagrams/enterprise/azure-nat-gateway.png", title: "Azure NAT Gateway Outbound Egress", tag: "Azure NAT", tool: "Visio", desc: "Deterministic static public IP outbound SNAT architecture for private Azure workload subnets." },
+                    { src: "../images/diagrams/enterprise/azure-internet-egress-flow.png", title: "Azure Internet Egress Traffic Flow", tag: "Azure Egress", tool: "Visio", desc: "Packet traversal from private cloud workloads through user-defined routes and NAT Gateway to public internet endpoints." },
+                    { src: "../images/diagrams/enterprise/azure-nsg-security.png", title: "Azure NSG Micro-Segmentation Controls", tag: "Azure NSG", tool: "Visio", desc: "Stateful Network Security Group inbound/outbound allow-list rules enforcing zero-trust subnet boundaries." },
+                    { src: "../images/diagrams/enterprise/azure-cloud-observability.png", title: "Azure Cloud Observability & Telemetry Pipeline", tag: "Cloud Monitoring", tool: "Draw.io", desc: "Azure Monitor, Log Analytics, and alert ingestion architecture providing full-stack hybrid visibility." }
+                ]
+            },
+            {
+                name: "Wireless & Observability (5)",
+                items: [
+                    { src: "../images/diagrams/enterprise/cisco-wlc-wireless.png", title: "Cisco WLC CAPWAP Wireless Architecture", tag: "Wireless", tool: "Visio", desc: "Centralized Wireless LAN Controller architecture mapping SSIDs to corporate/guest VLANs over CAPWAP tunnels." },
+                    { src: "../images/diagrams/enterprise/meraki-cloud-wireless.png", title: "Cisco Meraki Cloud-Managed Branch Architecture", tag: "Meraki", tool: "Visio", desc: "Cloud-managed branch security, switching, and Wi-Fi topology orchestrated via the Meraki Dashboard." },
+                    { src: "../images/diagrams/enterprise/splunk-siem-pipeline.png", title: "Splunk Centralized SIEM Log Pipeline", tag: "Splunk SIEM", tool: "Visio", desc: "Syslog and security event collection flow ingesting ASA firewall, Cisco ISE, and Windows logs into Splunk dashboards." },
+                    { src: "../images/diagrams/enterprise/prtg-monitoring.png", title: "PRTG Infrastructure Monitoring Architecture", tag: "PRTG", tool: "Visio", desc: "SNMPv3, ICMP, and NetFlow sensor polling architecture monitoring core routers, switches, and firewalls." },
+                    { src: "../images/diagrams/enterprise/prtg-alerting-flow.png", title: "PRTG Automated Threshold Alert Escalation", tag: "Alerting", tool: "Visio", desc: "Threshold breach detection, notification trigger evaluation, and automated operational alerting workflow." }
+                ]
+            },
+            {
+                name: "Enterprise Automation & NetDevOps (8)",
+                items: [
+                    { src: "../images/diagrams/enterprise/auto-nad-onboarding.png", title: "Python Automated Cisco ISE NAD Onboarding", tag: "Python API", tool: "Visio", desc: "REST API automation workflow provisioning new network access devices directly into Cisco ISE." },
+                    { src: "../images/diagrams/enterprise/auto-config-drift.png", title: "Python Configuration Drift Auditor", tag: "Drift Audit", tool: "Visio", desc: "Automated golden-config vs. live running-config diff engine flagging unauthorized production drift." },
+                    { src: "../images/diagrams/enterprise/auto-ansible-state-validator.png", title: "Ansible VLAN State Validator", tag: "Ansible", tool: "Visio", desc: "Idempotent Ansible assertion playbook validating operational VLAN presence and interface assignments." },
+                    { src: "../images/diagrams/enterprise/auto-jinja2-deployer.png", title: "Ansible & Jinja2 Templated Config Deployer", tag: "Jinja2", tool: "Visio", desc: "Data-driven YAML + Jinja2 rendering pipeline generating and pushing standardized device configurations." },
+                    { src: "../images/diagrams/enterprise/auto-jira-provisioner.png", title: "Python Jira Service Request Port Provisioner", tag: "ChatOps / ITSM", tool: "Visio", desc: "Closed-loop ITSM automation reading approved Jira tickets to configure switch access ports automatically." },
+                    { src: "../images/diagrams/enterprise/auto-os-upgrader.png", title: "Ansible Automated IOS-XE OS Upgrader", tag: "Lifecycle", tool: "Visio", desc: "Pre-check, image transfer, MD5 verification, boot-variable update, and post-reload validation workflow." },
+                    { src: "../images/diagrams/enterprise/auto-cicd-pipeline.png", title: "Ansible GitOps CI/CD Validation Pipeline", tag: "CI/CD", tool: "Visio", desc: "Automated pull-request linting, syntax verification, and staged network deployment pipeline." },
+                    { src: "../images/diagrams/enterprise/auto-batfish-modeler.png", title: "Python Batfish Pre-Change Network Modeler", tag: "Batfish", tool: "Visio", desc: "Offline control-plane and data-plane mathematical modeling validating ACLs and routing prior to production push." }
+                ]
+            },
+            {
+                name: "Windows Enterprise Infrastructure Services (8)",
+                items: [
+                    { src: "../images/diagrams/enterprise/windows-infrastructure.png", title: "Windows Server Enterprise Infrastructure Overview", tag: "Windows Server", tool: "Visio", desc: "Core identity and infrastructure services topology integrating Active Directory, DNS, DHCP, and SIEM." },
+                    { src: "../images/diagrams/enterprise/windows-dhcp.png", title: "Enterprise DHCP Scopes & Relay Architecture", tag: "DHCP", tool: "Visio", desc: "Centralized DHCP server addressing multi-VLAN enterprise subnets via Layer 3 IP helper-address relays." },
+                    { src: "../images/diagrams/enterprise/windows-dns-gpo.png", title: "Active Directory Integrated DNS & GPO Policy", tag: "DNS / GPO", tool: "Visio", desc: "Internal forward/reverse DNS resolution and Group Policy Object enforcement across domain workstations." },
+                    { src: "../images/diagrams/enterprise/windows-file-shares.png", title: "Enterprise SMB File Share & NTFS Permissions", tag: "File Shares", tool: "Visio", desc: "Role-based SMB network storage architecture applying least-privilege NTFS and share permissions." },
+                    { src: "../images/diagrams/enterprise/windows-event-log-siem.png", title: "Windows Event Log Forwarding to SIEM", tag: "SIEM Logging", tool: "Visio", desc: "Security and audit event ingestion pipeline forwarding domain controller telemetry into Splunk." },
+                    { src: "../images/diagrams/enterprise/windows-ntp.png", title: "Enterprise Stratum NTP Time Synchronization", tag: "NTP", tool: "Visio", desc: "Hierarchical NTP architecture synchronizing routers, firewalls, ISE, and Active Directory for accurate log correlation." },
+                    { src: "../images/diagrams/enterprise/windows-rdp.png", title: "Hardened RDP Administrative Access Path", tag: "Management", tool: "Visio", desc: "Controlled remote desktop administration architecture traversing segmented management VLANs and firewall policies." },
+                    { src: "../images/diagrams/enterprise/windows-microsoft-365.png", title: "Microsoft 365 & Entra ID Hybrid Integration", tag: "M365 / Hybrid", tool: "Visio", desc: "Hybrid identity synchronization linking on-premises Active Directory with Microsoft 365 cloud services." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "fortinet",
+        title: "Fortinet FortiGate SD-WAN & Fabrics",
+        subtitle: "16 Visio, Draw.io, and Lucidchart diagrams covering the full 15-module FortiOS SD-WAN progression: Performance SLAs, QoS, IPsec Overlays, ADVPN Shortcuts, Zero-Loss Packet Duplication, Multi-VRF MP-BGP, Dual-Hub HA, BFD, and NetDevOps Automation.",
+        projectUrl: "../projects/fortinet-fortigate-sdwan.html",
+        githubUrl: "https://github.com/richardpateau/fortinet-sd-wan",
+        groups: [
+            {
+                name: "Master Fabric & Core SD-WAN Steering (8)",
+                items: [
+                    { src: "../images/diagrams/fortinet/fortinet-sdwan-master.png", title: "Master Enterprise SD-WAN & ADVPN Fabric Architecture", tag: "Master Fabric", tool: "Visio", featured: true, desc: "Full dual-hub, multi-spoke FortiGate SD-WAN architecture combining MPLS and Broadband underlays, IPsec overlays, BGP, and ADVPN shortcuts." },
+                    { src: "../images/diagrams/fortinet/01-sla-based-failover.png", title: "01. Performance SLA-Based WAN Failover", tag: "Module 01", tool: "Visio", desc: "Active health-check probing automatically steering traffic off degraded MPLS circuits onto healthy broadband links." },
+                    { src: "../images/diagrams/fortinet/02-application-aware-routing.png", title: "02. Layer 7 Application-Aware Path Steering", tag: "Module 02", tool: "Visio", desc: "ISDB and Deep Packet Inspection rules routing critical business apps over low-latency links while offloading bulk traffic." },
+                    { src: "../images/diagrams/fortinet/03-active-active-load-balancing.png", title: "03. Active-Active Weighted ECMP Load Balancing", tag: "Module 03", tool: "Visio", desc: "Simultaneous multi-WAN link utilization distributing sessions across MPLS and Broadband according to capacity weights." },
+                    { src: "../images/diagrams/fortinet/04-qos-traffic-shaping.png", title: "04. QoS Traffic Shaping & DSCP Queuing", tag: "Module 04", tool: "Visio", desc: "Guaranteed bandwidth policing and priority queuing protecting real-time voice and interactive traffic under congestion." },
+                    { src: "../images/diagrams/fortinet/05-ipsec-overlay-sdwan.png", title: "05. IPsec Overlay SD-WAN Tunnel Architecture", tag: "Module 05", tool: "Visio", desc: "Dual encrypted IPsec overlay tunnels built over disparate underlays and unified into a single SD-WAN overlay zone." },
+                    { src: "../images/diagrams/fortinet/06-composite-voip-sla.png", title: "06. Composite VoIP SLA (Latency, Jitter & Loss)", tag: "Module 06", tool: "Visio", desc: "Multi-metric voice SLA evaluation switching SIP/RTP media paths before call quality degrades." },
+                    { src: "../images/diagrams/fortinet/07-advpn-dynamic-shortcuts.png", title: "07. ADVPN Dynamic Spoke-to-Spoke Shortcuts", tag: "Module 07", tool: "Visio", desc: "Hub-assisted IKEv2 shortcut negotiation allowing Branch-to-Branch traffic to bypass HQ with direct IPsec tunnels." }
+                ]
+            },
+            {
+                name: "Resilience, BGP Fabric & NetDevOps (8)",
+                items: [
+                    { src: "../images/diagrams/fortinet/08-packet-duplication.png", title: "08. Proactive Zero-Loss Packet Duplication", tag: "Module 08", tool: "Draw.io", desc: "Simultaneous packet replication across MPLS and Broadband overlays with receiver-side deduplication achieving 0% loss." },
+                    { src: "../images/diagrams/fortinet/09-multi-vrf-segmentation.png", title: "09. Multi-VRF MP-BGP VPNv4 Segmentation", tag: "Module 09", tool: "Lucidchart", desc: "End-to-end Corporate, Finance, and Guest VRF isolation transported across a shared SD-WAN overlay fabric." },
+                    { src: "../images/diagrams/fortinet/10-dia-saas-fqdn-steering.png", title: "10. Direct Internet Access (DIA) SaaS FQDN Steering", tag: "Module 10", tool: "Lucidchart", desc: "Local internet breakout for trusted SaaS FQDNs avoiding unnecessary hub backhaul while maintaining perimeter security." },
+                    { src: "../images/diagrams/fortinet/11-bgp-community-route-tag.png", title: "11. BGP Community & Route-Tag Dynamic Steering", tag: "Module 11", tool: "Lucidchart", desc: "BGP route tags driving dynamic SD-WAN service rules without maintaining static prefix lists on every branch." },
+                    { src: "../images/diagrams/fortinet/12-dual-hub-advpn-ha.png", title: "12. Dual-Hub ADVPN High Availability & DR", tag: "Module 12", tool: "Lucidchart", desc: "Primary HQ and Secondary DR Hub failover using BGP Local Preference and automatic ADVPN shortcut re-anchoring." },
+                    { src: "../images/diagrams/fortinet/13-inbound-bgp-sla-control.png", title: "13. Inbound BGP MED SLA Traffic Engineering", tag: "Module 13", tool: "Lucidchart", desc: "Dynamic BGP MED adjustment triggered by SD-WAN SLA health status to control symmetric inbound return paths." },
+                    { src: "../images/diagrams/fortinet/14-bfd-subsecond-convergence.png", title: "14. BGP + BFD Sub-Second Convergence", tag: "Module 14", tool: "Lucidchart", desc: "Bidirectional Forwarding Detection (UDP 3784) accelerating BGP peer failure detection from minutes to sub-second failover." },
+                    { src: "../images/diagrams/fortinet/15-netdevops-sdwan-automation.png", title: "15. NetDevOps SD-WAN Jinja2 Automation Pipeline", tag: "Module 15", tool: "Lucidchart", desc: "Python and Jinja2 automated generation, validation, and deployment of FortiOS SD-WAN policies." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "f5",
+        title: "F5 BIG-IP LTM Application Delivery Lab",
+        subtitle: "13 Draw.io packet-flow and full-proxy architecture diagrams detailing TLS 1.3 offload/bridging, TMM iRules, dynamic load balancing, SNAT pools, health monitoring, L7 content switching, and stateful persistence on F5 BIG-IP VE in Microsoft Azure.",
+        projectUrl: "../projects/f5-big-ip-ltm.html",
+        githubUrl: "https://github.com/richardpateau/F5-BIGIP-LTM-Lab",
+        groups: [
+            {
+                name: "Master Full-Proxy & TLS / Translation Flows (6)",
+                items: [
+                    { src: "../images/diagrams/f5/f5-architecture-master.png", title: "Master F5 BIG-IP LTM Full-Proxy Architecture", tag: "Master Architecture", tool: "Draw.io", featured: true, desc: "Complete Azure VNet topology showing external client VIPs, F5 BIG-IP TMM full-proxy architecture, self-IPs, SNAT pools, and dual NGINX backend servers." },
+                    { src: "../images/diagrams/f5/01-ssl-termination.png", title: "01. TLS 1.3 SSL Termination (Offloading)", tag: "Module 01", tool: "Draw.io", desc: "Client-side TLS 1.3 decryption at BIG-IP with unencrypted internal HTTP forwarding to reduce backend server CPU load." },
+                    { src: "../images/diagrams/f5/02-ssl-bridging.png", title: "02. End-to-End SSL Bridging (Re-Encryption)", tag: "Module 02", tool: "Draw.io", desc: "Full-proxy TLS decryption for L7 inspection followed by fresh server-side TLS re-encryption to backend web nodes." },
+                    { src: "../images/diagrams/f5/03-source-address-persistence.png", title: "03. Source Address Affinity Persistence", tag: "Module 03", tool: "Draw.io", desc: "L4 session stickiness table pinning repeat requests from the same client IP to its originally assigned pool member." },
+                    { src: "../images/diagrams/f5/04-snat-pools.png", title: "04. Multi-IP Azure SNAT Pool Translation", tag: "Module 04", tool: "Draw.io", desc: "Source NAT translation eliminating asymmetric routing and expanding ephemeral port capacity via dedicated SNAT pools." },
+                    { src: "../images/diagrams/f5/05-security-controls.png", title: "05. LTM Security Controls & Header Hardening", tag: "Module 05", tool: "Draw.io", desc: "Inline HTTP security header injection, protocol enforcement, and access filtering at the BIG-IP Virtual Server." }
+                ]
+            },
+            {
+                name: "Load Balancing, iRules, Health & Persistence (7)",
+                items: [
+                    { src: "../images/diagrams/f5/06-least-connections.png", title: "06. Dynamic Least Connections Load Balancing", tag: "Module 06", tool: "Draw.io", desc: "Real-time concurrent socket tracking steering incoming requests to the least-loaded NGINX backend server." },
+                    { src: "../images/diagrams/f5/07-http-to-https-redirection.png", title: "07. HTTP-to-HTTPS 301 TMM iRule Redirection", tag: "Module 07", tool: "Draw.io", desc: "Sub-millisecond (110 µs) TMM iRule redirecting plaintext TCP/80 requests to the hardened HTTPS TCP/443 Virtual Server." },
+                    { src: "../images/diagrams/f5/08-http-rate-limiting.png", title: "08. HTTP Request Rate Limiting iRule", tag: "Module 08", tool: "Draw.io", desc: "TMM session table tracking client request rates and returning HTTP 429 Too Many Requests upon threshold breach." },
+                    { src: "../images/diagrams/f5/09a-health-probe-healthy.png", title: "09a. Active HTTP Health Monitor — Healthy State", tag: "Module 09", tool: "Draw.io", desc: "Periodic BIG-IP HTTP GET probes validating 200 OK payload responses to keep both pool members active." },
+                    { src: "../images/diagrams/f5/09b-health-probe-failed.png", title: "09b. Active HTTP Health Monitor — Node Failure & Drain", tag: "Module 09", tool: "Draw.io", desc: "Automated pool member eviction upon missed health probes, steering 100% of client traffic to the surviving healthy node." },
+                    { src: "../images/diagrams/f5/10-host-based-routing.png", title: "10. L7 Host-Based Content Switching", tag: "Module 10", tool: "Draw.io", desc: "HTTP Host header inspection dynamically routing multiple domains behind a single VIP to distinct backend pools." },
+                    { src: "../images/diagrams/f5/12-cookie-persistence.png", title: "12. HTTP Cookie Insert Persistence Flow", tag: "Module 12", tool: "Draw.io", desc: "Stateless BIG-IP encoded Set-Cookie header injection maintaining deterministic backend affinity behind shared client NATs." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "automation",
+        title: "Enterprise Network Automation & Compliance Engine",
+        subtitle: "18 Draw.io system architecture, orchestration DAG, and closed-loop reconciliation diagrams spanning NetBox SSoT, Netmiko CLI, NETCONF YANG, RESTCONF JSON, Jinja2 two-phase remediation, 116-test Pytest CI/CD, and Splunk HEC telemetry.",
+        projectUrl: "../projects/network-automation-engine.html",
+        githubUrl: "https://github.com/richardpateau/network-automation-engine",
+        groups: [
+            {
+                name: "Core System Architecture & Engine Pipelines (6)",
+                items: [
+                    { src: "../images/diagrams/automation/automation-master-architecture.png", title: "Master Closed-Loop Network Automation Architecture", tag: "System Architecture", tool: "Draw.io", featured: true, desc: "End-to-end architecture connecting NetBox v4.7 SSoT, multi-transport collectors (Netmiko, NETCONF, RESTCONF), compliance engine, Jinja2 remediation, and Splunk HEC." },
+                    { src: "../images/diagrams/automation/automation-execution-dag.png", title: "Orchestration Execution Dependency Graph (DAG)", tag: "Orchestration DAG", tool: "Draw.io", desc: "Directed Acyclic Graph enforcing deterministic layer-by-layer build ordering from VLANs and L2 ports up through OSPF, HSRP, and NAT." },
+                    { src: "../images/diagrams/automation/automation-compliance-workflow.png", title: "Intent-vs-Actual Compliance Evaluation Workflow", tag: "Compliance Engine", tool: "Draw.io", desc: "Normalized intent model comparison against live device state producing structured per-feature drift reports." },
+                    { src: "../images/diagrams/automation/automation-dry-run-gate.png", title: "Dry-Run Safety Gate & Change Preview Flow", tag: "Safety Gate", tool: "Draw.io", desc: "Non-destructive pre-flight preview generating exact candidate configuration payloads before production push authorization." },
+                    { src: "../images/diagrams/automation/automation-remediation-flow.png", title: "Two-Phase Declarative Jinja2 Remediation Flow", tag: "Remediation", tool: "Draw.io", desc: "Structured declarative remediation purging rogue drift and applying golden templates with empirical post-validation." },
+                    { src: "../images/diagrams/automation/automation-pytest-architecture.png", title: "116-Test Offline Pytest Validation Architecture", tag: "CI/CD Testing", tool: "Draw.io", desc: "Mocked transport and fixture-driven unit test architecture verifying builders, compliance evaluators, and remediators in ~10 seconds." }
+                ]
+            },
+            {
+                name: "12 Protocol Closed-Loop Diagrams — Netmiko, NETCONF & RESTCONF (12)",
+                items: [
+                    { src: "../images/diagrams/automation/closed-loop-vlans.png", title: "VLANs — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "NetBox VLAN intent extraction, CLI collection, rogue VLAN purge, and post-remediation compliance verification." },
+                    { src: "../images/diagrams/automation/closed-loop-access-ports.png", title: "Access Ports — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Automated enforcement of access-mode VLANs, PortFast, and BPDU Guard across enterprise switchports." },
+                    { src: "../images/diagrams/automation/closed-loop-trunk-ports.png", title: "802.1Q Trunk Ports — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Allowed VLAN list reconciliation and encapsulation compliance enforcement across inter-switch trunk links." },
+                    { src: "../images/diagrams/automation/closed-loop-interfaces.png", title: "L3 Interfaces — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L3", tool: "Draw.io", desc: "IPv4 addressing, subnet masks, descriptions, and administrative up/down state reconciliation." },
+                    { src: "../images/diagrams/automation/closed-loop-stp.png", title: "Spanning Tree (Rapid-PVST+) — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Deterministic root bridge priority enforcement and STP mode validation across distribution switches." },
+                    { src: "../images/diagrams/automation/closed-loop-syslog.png", title: "Syslog Telemetry — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · Ops", tool: "Draw.io", desc: "Centralized SIEM collector destination, severity level, and source-interface compliance remediation." },
+                    { src: "../images/diagrams/automation/closed-loop-snmp.png", title: "SNMPv2c/v3 — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · Ops", tool: "Draw.io", desc: "Automated audit and remediation of SNMP community/user policies, ACL bindings, and trap hosts." },
+                    { src: "../images/diagrams/automation/closed-loop-roas.png", title: "Router-on-a-Stick (ROAS) — Closed-Loop Lifecycle (RESTCONF)", tag: "RESTCONF · L3", tool: "Draw.io", desc: "JSON RESTCONF management of 802.1Q subinterfaces, encapsulation tags, and inter-VLAN default gateways." },
+                    { src: "../images/diagrams/automation/closed-loop-ospf.png", title: "OSPF Dynamic Routing — Closed-Loop Lifecycle (RESTCONF)", tag: "RESTCONF · L3", tool: "Draw.io", desc: "Model-driven RESTCONF enforcement of OSPF router-IDs, network statements, areas, and passive interfaces." },
+                    { src: "../images/diagrams/automation/closed-loop-static-routing.png", title: "Static Routing — Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · L3", tool: "Draw.io", desc: "XML/YANG NETCONF reconciliation of static route prefixes, next hops, and rogue route cleanup." },
+                    { src: "../images/diagrams/automation/closed-loop-hsrp.png", title: "HSRP Redundancy — Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · FHRP", tool: "Draw.io", desc: "NETCONF YANG verification and remediation of HSRP group VIPs, priorities, and preemption policies." },
+                    { src: "../images/diagrams/automation/closed-loop-nat.png", title: "NAT / PAT Overload — Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · Edge", tool: "Draw.io", desc: "End-to-end NETCONF compliance for NAT inside/outside interfaces, overload pools, and translation ACLs." }
+                ]
+            }
+        ]
+    }
+];
+
+const galleryRoot = document.getElementById("galleryRoot");
+const visibleCountEl = document.getElementById("visibleCount");
+const emptyState = document.getElementById("emptyState");
+const searchInput = document.getElementById("searchInput");
+
+let activeProject = "all";
+let activeTool = "all";
+let allItems = [];
+let visibleItems = [];
+let currentLightboxIdx = 0;
+
+function toolClass(tool) {
+    if (tool === "Visio") return "tool-visio";
+    if (tool === "Draw.io") return "tool-drawio";
+    return "tool-lucid";
+}
+
+function renderGallery() {
+    let html = "";
+    let globalIdx = 0;
+
+    REPOS.forEach(repo => {
+        html += `<section class="repo-section" id="${repo.id}" data-repo="${repo.id}">`;
+        html += `
+            <div class="repo-header">
+                <div>
+                    <h2>${repo.title}</h2>
+                    <p>${repo.subtitle}</p>
+                </div>
+                <div class="repo-links">
+                    <a class="button" href="${repo.projectUrl}">View Project Page →</a>
+                    <a class="button secondary" href="${repo.githubUrl}" target="_blank" rel="noopener">GitHub Repo ↗</a>
+                </div>
+            </div>
+        `;
+
+        repo.groups.forEach((group, gIdx) => {
+            html += `<div class="sub-group" data-group="${repo.id}-${gIdx}">`;
+            html += `<div class="sub-group-title">${group.name}</div>`;
+            html += `<div class="diagram-grid">`;
+
+            group.items.forEach(item => {
+                const record = {
+                    idx: globalIdx,
+                    repoId: repo.id,
+                    repoTitle: repo.title,
+                    projectUrl: repo.projectUrl,
+                    githubUrl: repo.githubUrl,
+                    ...item
+                };
+                allItems.push(record);
+
+                const featuredCls = item.featured ? " featured" : "";
+                html += `
+                    <article class="diagram-card${featuredCls}" data-idx="${globalIdx}" data-repo="${repo.id}" data-tool="${item.tool}" tabindex="0" role="button" aria-label="Enlarge ${item.title}">
+                        <div class="diagram-thumb">
+                            <img src="${item.src}" alt="${item.title}" loading="lazy">
+                            <span class="zoom-hint">Click to enlarge</span>
+                        </div>
+                        <div class="diagram-body">
+                            <div class="card-meta">
+                                <span class="domain-tag">${item.tag}</span>
+                                <span class="tool-badge ${toolClass(item.tool)}">${item.tool}</span>
+                            </div>
+                            <h3>${item.title}</h3>
+                            <p>${item.desc}</p>
+                        </div>
+                    </article>
+                `;
+                globalIdx++;
+            });
+
+            html += `</div></div>`;
+        });
+
+        html += `</section>`;
+    });
+
+    galleryRoot.innerHTML = html;
+
+    document.querySelectorAll(".diagram-card").forEach(card => {
+        const open = () => openLightboxByGlobalIdx(Number(card.dataset.idx));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                open();
+            }
+        });
+    });
+
+    applyFilters();
+}
+
+function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    visibleItems = [];
+
+    document.querySelectorAll(".diagram-card").forEach(card => {
+        const item = allItems[Number(card.dataset.idx)];
+        const matchRepo = activeProject === "all" || item.repoId === activeProject;
+        const matchTool = activeTool === "all" || item.tool === activeTool;
+        const haystack = `${item.title} ${item.tag} ${item.tool} ${item.desc} ${item.repoTitle}`.toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
+
+        if (matchRepo && matchTool && matchQuery) {
+            card.classList.remove("hidden");
+            visibleItems.push(item);
+        } else {
+            card.classList.add("hidden");
+        }
+    });
+
+    document.querySelectorAll(".sub-group").forEach(grp => {
+        const hasVisible = grp.querySelector(".diagram-card:not(.hidden)") !== null;
+        grp.classList.toggle("hidden", !hasVisible);
+    });
+
+    document.querySelectorAll(".repo-section").forEach(sec => {
+        const hasVisible = sec.querySelector(".diagram-card:not(.hidden)") !== null;
+        sec.classList.toggle("hidden", !hasVisible);
+    });
+
+    visibleCountEl.textContent = visibleItems.length;
+    emptyState.classList.toggle("visible", visibleItems.length === 0);
+}
+
+// Filter pills
+document.querySelectorAll("#projectFilters .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll("#projectFilters .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProject = btn.dataset.project;
+        applyFilters();
+    });
+});
+
+document.querySelectorAll("#toolFilters .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll("#toolFilters .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTool = btn.dataset.tool;
+        applyFilters();
+    });
+});
+
+searchInput.addEventListener("input", applyFilters);
+
+document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+    activeProject = "all";
+    activeTool = "all";
+    searchInput.value = "";
+    document.querySelectorAll("#projectFilters .pill").forEach(b => b.classList.toggle("active", b.dataset.project === "all"));
+    document.querySelectorAll("#toolFilters .pill").forEach(b => b.classList.toggle("active", b.dataset.tool === "all"));
+    applyFilters();
+});
+
+// Lightbox
+const lightbox = document.getElementById("lightbox");
+const lbImage = document.getElementById("lbImage");
+const lbTitle = document.getElementById("lbTitle");
+const lbDesc = document.getElementById("lbDesc");
+const lbCounter = document.getElementById("lbCounter");
+const lbRawLink = document.getElementById("lbRawLink");
+const lbProjectLink = document.getElementById("lbProjectLink");
+const lbGithubLink = document.getElementById("lbGithubLink");
+
+function renderLightboxItem() {
+    const item = visibleItems[currentLightboxIdx];
+    if (!item) return;
+    lbImage.src = item.src;
+    lbImage.alt = item.title;
+    lbTitle.textContent = `${item.title} (${item.tool})`;
+    lbDesc.textContent = item.desc;
+    lbCounter.textContent = `${currentLightboxIdx + 1} / ${visibleItems.length}`;
+    lbRawLink.href = item.src;
+    lbProjectLink.href = item.projectUrl;
+    lbGithubLink.href = item.githubUrl;
+}
+
+function openLightboxByGlobalIdx(globalIdx) {
+    const pos = visibleItems.findIndex(it => it.idx === globalIdx);
+    if (pos === -1) return;
+    currentLightboxIdx = pos;
+    renderLightboxItem();
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function stepLightbox(delta) {
+    if (!visibleItems.length) return;
+    currentLightboxIdx = (currentLightboxIdx + delta + visibleItems.length) % visibleItems.length;
+    renderLightboxItem();
+}
+
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+
+lightbox.addEventListener("click", e => {
+    if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", e => {
+    if (!lightbox.classList.contains("active")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(-1);
+    else if (e.key === "ArrowRight") stepLightbox(1);
+});
+
+// Support deep links like diagrams.html#f5 or diagrams.html?project=fortinet
+function applyUrlState() {
+    const params = new URLSearchParams(window.location.search);
+    const proj = params.get("project");
+    if (proj && ["enterprise", "fortinet", "f5", "automation"].includes(proj)) {
+        activeProject = proj;
+        document.querySelectorAll("#projectFilters .pill").forEach(b => b.classList.toggle("active", b.dataset.project === proj));
+        applyFilters();
+    }
+}
+
+renderGallery();
+applyUrlState();
+</script>
+
+</body>
+</html>

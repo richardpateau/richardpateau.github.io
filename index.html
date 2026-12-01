@@ -47,16 +47,19 @@
     .intro p{color:var(--sub);}
 
     /* ---------- cards ---------- */
-    .projects,.skills,.operations{display:grid;gap:20px;}
+    .projects,.skills,.operations,.diagrams{display:grid;gap:20px;}
     .projects{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));}
     .skills{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
     .operations{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+    .diagrams{grid-template-columns:repeat(2,1fr);}
 
-    .project,.skill,.operation{background:#fff;padding:25px;border-radius:10px;border:1px solid var(--line);border-top:3px solid var(--accent);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;}
-    .project:hover,.skill:hover,.operation:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.08);}
-    .project p,.skill p,.operation p{color:var(--sub);margin-bottom:15px;}
-    .project .button-row{margin-top:auto;display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
-    .project .button,.skill .button,.operation .button{margin-top:auto;align-self:flex-start;}
+    .project,.skill,.operation,.diagram-showcase{background:#fff;padding:25px;border-radius:10px;border:1px solid var(--line);border-top:3px solid var(--accent);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;}
+    .project:hover,.skill:hover,.operation:hover,.diagram-showcase:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.08);}
+    .project p,.skill p,.operation p,.diagram-showcase p{color:var(--sub);margin-bottom:15px;}
+    .project .button-row,.diagram-showcase .button-row{margin-top:auto;display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
+    .project .button,.skill .button,.operation .button,.diagram-showcase .button{margin-top:auto;align-self:flex-start;}
+    .diagram-header-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:40px 0 14px;}
+    .diagram-header-row .subhead{margin:0;}
 
     .tag{display:block;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
     .thumb{width:100%;height:200px;overflow:hidden;border-radius:6px;margin-bottom:16px;background:#fff;border:1px solid #eee;}
@@ -102,7 +105,7 @@
     @media (max-width:700px){
         header h1{font-size:30px;}
         nav a{display:inline-block;margin-bottom:8px;}
-        .projects{grid-template-columns:1fr;}
+        .projects,.diagrams{grid-template-columns:1fr;}
     }
 </style>
 </head>
@@ -129,6 +132,7 @@
         <a href="index.html">Home</a>
         <a href="#projects">Projects</a>
         <a href="#proof">Proof of Skills</a>
+        <a href="#diagrams">Diagrams</a>
         <a href="#operations">Network Operations</a>
         <a href="#writing">Blog</a>
         <a href="#contact">Contact</a>
@@ -351,6 +355,65 @@
             <h3>Incident Triage &amp; Root Cause Analysis</h3>
             <p>Nine end-to-end incident lifecycles investigated from user symptom to root cause and post-change validation across OSPF drops, DHCP starvation, NAT misconfigurations, and BGP route leaks.</p>
             <a class="button" href="projects/root-cause-analysis.html">View Evidence →</a>
+        </div>
+
+    </div>
+
+    <!-- ---------- ARCHITECTURE & NETWORK DIAGRAMS ---------- -->
+    <div id="diagrams" class="diagram-header-row">
+        <div class="subhead">Architecture &amp; Technical Diagrams (92 Authored Diagrams)</div>
+        <a class="button" href="evidence/diagrams.html">Browse Full Interactive Gallery (92) →</a>
+    </div>
+    <p class="section-sub" style="margin-top:0;">Custom network topologies, packet-flow models, and NetDevOps workflow diagrams authored in Microsoft Visio, Draw.io, and Lucidchart across four core engineering repositories.</p>
+
+    <div class="diagrams">
+
+        <!-- 1. ENTERPRISE NETWORK DESIGN -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/diagrams/enterprise/enterprise-master-topology.png" alt="Meridian Financial Services Enterprise Network Visio Diagram"></div>
+            <span class="tag">Microsoft Visio &amp; Draw.io · 45 Diagrams</span>
+            <h3>Enterprise Network Design (Meridian)</h3>
+            <p>End-to-end logical topologies and protocol flows covering 5-site OSPF/BGP/HSRP routing, Cisco ASA HA &amp; IPsec VPNs, Cisco ISE 802.1X NAC, Hybrid Azure Cloud, Wireless, SIEM observability, automation pipelines, and Windows Server infrastructure.</p>
+            <div class="button-row">
+                <a class="button" href="evidence/diagrams.html?project=enterprise">View 45 Diagrams →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/enterprise-network-design" target="_blank">GitHub Repo ↗</a>
+            </div>
+        </div>
+
+        <!-- 2. FORTINET FORTIGATE SD-WAN -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/diagrams/fortinet/fortinet-sdwan-master.png" alt="Fortinet FortiGate SD-WAN Architecture Diagram"></div>
+            <span class="tag">Visio, Draw.io &amp; Lucidchart · 16 Diagrams</span>
+            <h3>Fortinet FortiGate SD-WAN &amp; Fabrics</h3>
+            <p>Visual documentation across all 15 SD-WAN lab modules: Performance SLA failover, App-Aware routing, QoS shaping, IPsec overlays, ADVPN dynamic shortcuts, zero-loss packet duplication, multi-VRF MP-BGP, Dual-Hub DR, BFD convergence, and NetDevOps automation.</p>
+            <div class="button-row">
+                <a class="button" href="evidence/diagrams.html?project=fortinet">View 16 Diagrams →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/fortinet-sd-wan" target="_blank">GitHub Repo ↗</a>
+            </div>
+        </div>
+
+        <!-- 3. F5 BIG-IP LTM -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/diagrams/f5/f5-architecture-master.png" alt="F5 BIG-IP LTM Architecture and Packet Flow Diagram"></div>
+            <span class="tag">Draw.io · 13 Diagrams</span>
+            <h3>F5 BIG-IP LTM Application Delivery</h3>
+            <p>Full-proxy packet-flow diagrams for TLS 1.3 SSL termination and bridging, Source Address and HTTP Cookie Insert persistence, multi-IP Azure SNAT pools, dynamic Least Connections balancing, TMM redirect and rate-limiting iRules, health probes, and L7 host routing.</p>
+            <div class="button-row">
+                <a class="button" href="evidence/diagrams.html?project=f5">View 13 Diagrams →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/F5-BIGIP-LTM-Lab" target="_blank">GitHub Repo ↗</a>
+            </div>
+        </div>
+
+        <!-- 4. NETWORK AUTOMATION ENGINE -->
+        <div class="diagram-showcase">
+            <div class="thumb contain"><img src="images/diagrams/automation/automation-master-architecture.png" alt="Enterprise Network Automation & Compliance Engine Draw.io Diagram"></div>
+            <span class="tag">Draw.io · 18 Diagrams</span>
+            <h3>Network Automation &amp; Compliance Engine</h3>
+            <p>Closed-loop NetDevOps system architecture, orchestration dependency DAG, dry-run safety gate, two-phase Jinja2 remediation, 116-test Pytest framework, and all 12 protocol lifecycle diagrams across Netmiko CLI, NETCONF YANG, and RESTCONF JSON.</p>
+            <div class="button-row">
+                <a class="button" href="evidence/diagrams.html?project=automation">View 18 Diagrams →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/network-automation-engine" target="_blank">GitHub Repo ↗</a>
+            </div>
         </div>
 
     </div>
