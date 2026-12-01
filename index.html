@@ -118,11 +118,11 @@
         <h1>I design, secure, and automate networks — then document every step.</h1>
         <p class="role">Network Engineer | Enterprise Routing, Next-Gen Firewalls, SD-WAN, F5 ADC &amp; NetDevOps</p>
         <div class="hero-list">
-            <div><b>Routing &amp; Switching</b><span>OSPF, BGP, HSRP, STP, IPv6</span></div>
+            <div><b>Routing, Switching &amp; Wireless</b><span>OSPF, BGP, HSRP, STP, IPv6, vWLC/Meraki</span></div>
             <div><b>Next-Gen Security &amp; SASE</b><span>Palo Alto NGFW, App-ID, GlobalProtect, ASA HA</span></div>
-            <div><b>SD-WAN &amp; Multi-Path</b><span>Fortinet FortiGate, ADVPN, Packet Duplication</span></div>
+            <div><b>SD-WAN &amp; Multi-Path</b><span>Fortinet FortiGate, IPsec VPNs, ADVPN, Packet Duplication</span></div>
             <div><b>Application Delivery (ADC)</b><span>F5 BIG-IP LTM, TLS 1.3 Offload, iRules</span></div>
-            <div><b>Identity &amp; Zero Trust</b><span>Cisco ISE 802.1X, Entra ID SSO, AD LDAP</span></div>
+            <div><b>Identity &amp; Zero Trust</b><span>Cisco ISE 802.1X, Windows AD DS, Entra ID SSO</span></div>
             <div><b>NetDevOps &amp; Cloud</b><span>Python, Ansible, Terraform, Azure, Batfish</span></div>
         </div>
     </div>
@@ -265,7 +265,7 @@
 </section>
 
 <!-- =====================================================================
-     PROOF OF SKILLS (COMPREHENSIVE 9-DOMAIN ARCHITECTURE)
+     PROOF OF SKILLS (COMPREHENSIVE 15-DOMAIN ARCHITECTURE)
      ===================================================================== -->
 <section id="proof">
     <h2>Proof of Skills</h2>
@@ -324,9 +324,9 @@
             <a class="button" href="projects/meridian.html#cloud">View Evidence →</a>
         </div>
 
-        <!-- 7. NETDEVOPS & AUTOMATION -->
+        <!-- 7. NETDEVOPS & COMPLIANCE -->
         <div class="skill">
-            <span class="tag">NetDevOps &amp; Automation</span>
+            <span class="tag">NetDevOps &amp; Compliance</span>
             <h3>Closed-Loop Compliance &amp; CI/CD</h3>
             <p>NetBox Source of Truth reconciliation, multi-transport data collection (Netmiko, NETCONF, RESTCONF), two-phase Jinja2 drift remediation, 116-test offline Pytest CI/CD suite, and real-time Splunk HEC event streaming.</p>
             <div style="display:flex; gap:14px; margin-top:auto; flex-wrap:wrap;">
@@ -367,6 +367,52 @@
             <a class="button" href="evidence/ipam.html">Open IPAM Registry →</a>
         </div>
 
+        <!-- 12. VPNS & ADVPN -->
+        <div class="skill">
+            <span class="tag">VPNs &amp; ADVPN</span>
+            <h3>Enterprise VPNs &amp; Dynamic ADVPN</h3>
+            <p>Route- and policy-based IPsec/IKEv2 Site-to-Site tunnels (Cisco ASA, Palo Alto VTI eBGP/BFD, Azure VNet Gateway), remote access VPNs (Cisco AnyConnect Entra ID SSO, GlobalProtect SASE), and Fortinet ADVPN dynamic spoke-to-spoke shortcuts with dual-hub DR.</p>
+            <div style="display:flex; gap:14px; margin-top:auto; flex-wrap:wrap;">
+                <a class="button" href="projects/meridian.html#vpn">VPN Evidence →</a>
+                <a class="button" href="projects/fortinet-fortigate-sdwan.html#advpn">ADVPN Evidence →</a>
+            </div>
+        </div>
+
+        <!-- 13. WINDOWS ADMINISTRATION & ENTRA ID -->
+        <div class="skill">
+            <span class="tag">Windows Admin &amp; Entra ID</span>
+            <h3>Windows Server, AD DS &amp; Entra ID</h3>
+            <p>Active Directory Domain Services (AD DS), Group Policy Objects (GPOs), split-brain DNS, high-availability Windows DHCP scopes with relay integration, LDAP User-ID mapping, and Microsoft Entra ID SSO directory federation.</p>
+            <div style="display:flex; gap:14px; margin-top:auto; flex-wrap:wrap;">
+                <a class="button" href="projects/meridian.html#windows">View Evidence →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/enterprise-network-design/tree/main/Windows" target="_blank">GitHub Repo ↗</a>
+            </div>
+        </div>
+
+        <!-- 14. WIRELESS NETWORKING -->
+        <div class="skill">
+            <span class="tag">Wireless Networking</span>
+            <h3>Enterprise Wi-Fi (Cisco vWLC &amp; Meraki)</h3>
+            <p>Centralized Cisco vWLC CAPWAP architecture with Aironet 2802I APs, cloud-managed Cisco Meraki MR33 branch wireless, 802.1X corporate and guest Captive Portal SSIDs integrated with Cisco ISE, dynamic VLAN steering, and RADIUS accounting.</p>
+            <div style="display:flex; gap:14px; margin-top:auto; flex-wrap:wrap;">
+                <a class="button" href="projects/meridian.html#wireless">View Evidence →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/enterprise-network-design/tree/main/Cisco-WLC" target="_blank">vWLC ↗</a>
+                <a class="button secondary" href="https://github.com/richardpateau/enterprise-network-design/tree/main/Meraki" target="_blank">Meraki ↗</a>
+            </div>
+        </div>
+
+        <!-- 15. NETWORK AUTOMATION & IAC SCRIPTS -->
+        <div class="skill">
+            <span class="tag">Network Automation &amp; IaC</span>
+            <h3>Python, Ansible, Terraform &amp; Batfish</h3>
+            <p>Multi-vendor automation scripts across enterprise labs: Ansible IOS upgrades and Telegraf telemetry deployment, Batfish GitHub Actions modeling, Jira REST auditing, scheduled Python config backups, Terraform/Python PAN-OS CIS audits, and FortiGate zero-touch provisioning.</p>
+            <div style="display:flex; gap:14px; margin-top:auto; flex-wrap:wrap;">
+                <a class="button" href="projects/meridian.html#automation">Meridian Suite →</a>
+                <a class="button secondary" href="https://github.com/richardpateau/Palo-Alto-Security/tree/main/12-netdevops-terraform-python-audit" target="_blank">PAN-OS Audit ↗</a>
+                <a class="button secondary" href="https://github.com/richardpateau/fortinet-sd-wan/tree/main/15-netdevops-sdwan-automation" target="_blank">FortiGate ZTP ↗</a>
+            </div>
+        </div>
+
     </div>
 
     <!-- ---------- IPAM & NETWORK SOURCE OF TRUTH ---------- -->
@@ -374,7 +420,7 @@
         <div class="subhead">IPAM &amp; Network Source of Truth (Nautobot v3 &amp; NetBox v4.7)</div>
         <a class="button" href="evidence/ipam.html">Explore Full IPAM Registry (18 Captures) →</a>
     </div>
-    <p class="section-sub" style="margin-top:0;">Production IP Address Management and Single Source of Truth (SOT) implementations built in Nautobot v3 and NetBox v4.7 — replacing static spreadsheets with API-driven prefix hierarchies, VLAN schemas, and automated reconciliation.</p>
+    <p class="section-sub" style="margin-top:0;">Production IP Address Management and Single Source of Truth (SOT) implementations built in Nautobot v3 and NetBox v4.7 - replacing static spreadsheets with API-driven prefix hierarchies, VLAN schemas, and automated reconciliation.</p>
 
     <div class="ipam-grid">
 
@@ -383,7 +429,7 @@
             <div class="thumb contain"><img src="images/ipam/nautobot-prefixes.png" alt="Nautobot v3 IPAM hierarchical prefix registry for Meridian Financial Services"></div>
             <span class="tag">Nautobot v3 IPAM · pynautobot API · 8 Captures</span>
             <h3>Nautobot IPAM &amp; Source of Truth (Meridian)</h3>
-            <p>Enterprise 5-site IPAM hierarchy (<code>10.10–10.50.0.0/16</code>), <code>172.16.0.0/16</code> WAN /30s, <code>10.255.0.0/16</code> loopbacks, and <code>192.0.2.0/29</code> ISP peering blocks populated idempotently via Python <code>pynautobot</code> with strict interface-to-IP relational binding.</p>
+            <p>Enterprise 5-site IPAM hierarchy (<code>10.10-10.50.0.0/16</code>), <code>172.16.0.0/16</code> WAN /30s, <code>10.255.0.0/16</code> loopbacks, and <code>192.0.2.0/29</code> ISP peering blocks populated idempotently via Python <code>pynautobot</code> with strict interface-to-IP relational binding.</p>
             <p class="meta"><b>Verified Scope:</b> 18 devices, 102 bound IPs in 4m 17s, REST API JSON objects, Ansible dynamic inventory</p>
             <div class="button-row">
                 <a class="button" href="evidence/ipam.html?project=nautobot">View Nautobot IPAM →</a>
@@ -396,7 +442,7 @@
             <div class="thumb contain"><img src="images/ipam/netbox-roas-interfaces.png" alt="NetBox v4.7 IPAM interface and ROAS gateway modeling"></div>
             <span class="tag">NetBox v4.7 IPAM · pynetbox API · 10 Captures</span>
             <h3>NetBox IPAM &amp; Closed-Loop Compliance</h3>
-            <p>Authoritative NetBox v4.7 SOT managing VLANs 10–70 &amp; 999, <code>roas</code>-tagged gateway subinterfaces (<code>10.10.20–70.1/24</code>), OOB management (<code>192.168.255.0/24</code>), custom fields, and JSON Config Contexts driving RESTCONF/NETCONF/Netmiko remediation.</p>
+            <p>Authoritative NetBox v4.7 SOT managing VLANs 10-70 &amp; 999, <code>roas</code>-tagged gateway subinterfaces (<code>10.10.20-70.1/24</code>), OOB management (<code>192.168.255.0/24</code>), custom fields, and JSON Config Contexts driving RESTCONF/NETCONF/Netmiko remediation.</p>
             <p class="meta"><b>Verified Scope:</b> <code>nb.ipam.ip_addresses</code> &amp; <code>nb.ipam.vlans</code> sync, CIDR splitting, HSRP/OSPF/NAT/Static contexts</p>
             <div class="button-row">
                 <a class="button" href="evidence/ipam.html?project=netbox">View NetBox IPAM →</a>
@@ -541,6 +587,42 @@
             <span class="tag">Wireless</span>
             <h4>802.11 Frame Breakdown</h4>
             <a class="button" href="https://networkingnotebook.com/?p=1126" target="_blank">Read Post →</a>
+        </div>
+
+        <div class="post">
+            <span class="tag">SD-Access</span>
+            <h4>Cisco SD-Access: Underlay, Overlay, Fabric, LISP and TrustSec</h4>
+            <a class="button" href="https://networkingnotebook.com/?p=1190" target="_blank">Read Post →</a>
+        </div>
+
+        <div class="post">
+            <span class="tag">VPNs</span>
+            <h4>Understanding VPNs: Site-to-Site vs Remote Access VPNs</h4>
+            <a class="button" href="https://networkingnotebook.com/?p=1078" target="_blank">Read Post →</a>
+        </div>
+
+        <div class="post">
+            <span class="tag">Security</span>
+            <h4>Wireless Security: WEP, WPA, WPA2, WPA3, 802.1X, EAP, and Enterprise Authentication</h4>
+            <a class="button" href="https://networkingnotebook.com/?p=1159" target="_blank">Read Post →</a>
+        </div>
+
+        <div class="post">
+            <span class="tag">WAN / MPLS</span>
+            <h4>Understanding MPLS: CE, PE, and P Routers Explained</h4>
+            <a class="button" href="https://networkingnotebook.com/?p=1072" target="_blank">Read Post →</a>
+        </div>
+
+        <div class="post">
+            <span class="tag">Architecture</span>
+            <h4>Spine and Leaf Architecture Explained</h4>
+            <a class="button" href="https://networkingnotebook.com/?p=1061" target="_blank">Read Post →</a>
+        </div>
+
+        <div class="post">
+            <span class="tag">Virtualization</span>
+            <h4>Virtualization Explained: Virtual Machines, Containers, and VRFs</h4>
+            <a class="button" href="https://networkingnotebook.com/?p=1087" target="_blank">Read Post →</a>
         </div>
 
     </div>

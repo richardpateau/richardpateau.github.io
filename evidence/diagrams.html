@@ -187,7 +187,7 @@
             <span>Tools (Visio · Draw.io · Lucidchart)</span>
         </div>
         <div class="stat-box">
-            <b>L2 – L7</b>
+            <b>L2 - L7</b>
             <span>Routing · Security · ADC · NetDevOps</span>
         </div>
     </div>
@@ -259,7 +259,7 @@
 const REPOS = [
     {
         id: "enterprise",
-        title: "Meridian Financial Services — Enterprise Network Design",
+        title: "Meridian Financial Services - Enterprise Network Design",
         subtitle: "45 Microsoft Visio and Draw.io diagrams documenting a 5-site enterprise infrastructure across Routing, Cisco ASA HA, ISE 802.1X NAC, Hybrid Azure Cloud, Wireless, SIEM Observability, Automation, and Windows Services.",
         projectUrl: "../projects/meridian.html",
         githubUrl: "https://github.com/richardpateau/enterprise-network-design",
@@ -296,7 +296,7 @@ const REPOS = [
                 ]
             },
             {
-                name: "Hybrid Cloud — Microsoft Azure (8)",
+                name: "Hybrid Cloud - Microsoft Azure (8)",
                 items: [
                     { src: "../images/diagrams/enterprise/azure-hybrid-architecture.png", title: "Microsoft Azure Hybrid Cloud Architecture", tag: "Azure Cloud", tool: "Visio", desc: "End-to-end hybrid network linking on-premises enterprise sites to Azure Virtual Network tiers via VPN Gateway." },
                     { src: "../images/diagrams/enterprise/azure-site-to-site-vpn.png", title: "On-Premises to Azure Route-Based IPsec VPN", tag: "Azure VPN", tool: "Visio", desc: "High-level IKEv2 route-based site-to-site tunnel architecture between HQ edge and Azure VNet Gateway." },
@@ -405,8 +405,8 @@ const REPOS = [
                     { src: "../images/diagrams/f5/06-least-connections.png", title: "06. Dynamic Least Connections Load Balancing", tag: "Module 06", tool: "Draw.io", desc: "Real-time concurrent socket tracking steering incoming requests to the least-loaded NGINX backend server." },
                     { src: "../images/diagrams/f5/07-http-to-https-redirection.png", title: "07. HTTP-to-HTTPS 301 TMM iRule Redirection", tag: "Module 07", tool: "Draw.io", desc: "Sub-millisecond (110 µs) TMM iRule redirecting plaintext TCP/80 requests to the hardened HTTPS TCP/443 Virtual Server." },
                     { src: "../images/diagrams/f5/08-http-rate-limiting.png", title: "08. HTTP Request Rate Limiting iRule", tag: "Module 08", tool: "Draw.io", desc: "TMM session table tracking client request rates and returning HTTP 429 Too Many Requests upon threshold breach." },
-                    { src: "../images/diagrams/f5/09a-health-probe-healthy.png", title: "09a. Active HTTP Health Monitor — Healthy State", tag: "Module 09", tool: "Draw.io", desc: "Periodic BIG-IP HTTP GET probes validating 200 OK payload responses to keep both pool members active." },
-                    { src: "../images/diagrams/f5/09b-health-probe-failed.png", title: "09b. Active HTTP Health Monitor — Node Failure & Drain", tag: "Module 09", tool: "Draw.io", desc: "Automated pool member eviction upon missed health probes, steering 100% of client traffic to the surviving healthy node." },
+                    { src: "../images/diagrams/f5/09a-health-probe-healthy.png", title: "09a. Active HTTP Health Monitor - Healthy State", tag: "Module 09", tool: "Draw.io", desc: "Periodic BIG-IP HTTP GET probes validating 200 OK payload responses to keep both pool members active." },
+                    { src: "../images/diagrams/f5/09b-health-probe-failed.png", title: "09b. Active HTTP Health Monitor - Node Failure & Drain", tag: "Module 09", tool: "Draw.io", desc: "Automated pool member eviction upon missed health probes, steering 100% of client traffic to the surviving healthy node." },
                     { src: "../images/diagrams/f5/10-host-based-routing.png", title: "10. L7 Host-Based Content Switching", tag: "Module 10", tool: "Draw.io", desc: "HTTP Host header inspection dynamically routing multiple domains behind a single VIP to distinct backend pools." },
                     { src: "../images/diagrams/f5/12-cookie-persistence.png", title: "12. HTTP Cookie Insert Persistence Flow", tag: "Module 12", tool: "Draw.io", desc: "Stateless BIG-IP encoded Set-Cookie header injection maintaining deterministic backend affinity behind shared client NATs." }
                 ]
@@ -432,20 +432,20 @@ const REPOS = [
                 ]
             },
             {
-                name: "12 Protocol Closed-Loop Diagrams — Netmiko, NETCONF & RESTCONF (12)",
+                name: "12 Protocol Closed-Loop Diagrams - Netmiko, NETCONF & RESTCONF (12)",
                 items: [
-                    { src: "../images/diagrams/automation/closed-loop-vlans.png", title: "VLANs — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "NetBox VLAN intent extraction, CLI collection, rogue VLAN purge, and post-remediation compliance verification." },
-                    { src: "../images/diagrams/automation/closed-loop-access-ports.png", title: "Access Ports — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Automated enforcement of access-mode VLANs, PortFast, and BPDU Guard across enterprise switchports." },
-                    { src: "../images/diagrams/automation/closed-loop-trunk-ports.png", title: "802.1Q Trunk Ports — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Allowed VLAN list reconciliation and encapsulation compliance enforcement across inter-switch trunk links." },
-                    { src: "../images/diagrams/automation/closed-loop-interfaces.png", title: "L3 Interfaces — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L3", tool: "Draw.io", desc: "IPv4 addressing, subnet masks, descriptions, and administrative up/down state reconciliation." },
-                    { src: "../images/diagrams/automation/closed-loop-stp.png", title: "Spanning Tree (Rapid-PVST+) — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Deterministic root bridge priority enforcement and STP mode validation across distribution switches." },
-                    { src: "../images/diagrams/automation/closed-loop-syslog.png", title: "Syslog Telemetry — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · Ops", tool: "Draw.io", desc: "Centralized SIEM collector destination, severity level, and source-interface compliance remediation." },
-                    { src: "../images/diagrams/automation/closed-loop-snmp.png", title: "SNMPv2c/v3 — Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · Ops", tool: "Draw.io", desc: "Automated audit and remediation of SNMP community/user policies, ACL bindings, and trap hosts." },
-                    { src: "../images/diagrams/automation/closed-loop-roas.png", title: "Router-on-a-Stick (ROAS) — Closed-Loop Lifecycle (RESTCONF)", tag: "RESTCONF · L3", tool: "Draw.io", desc: "JSON RESTCONF management of 802.1Q subinterfaces, encapsulation tags, and inter-VLAN default gateways." },
-                    { src: "../images/diagrams/automation/closed-loop-ospf.png", title: "OSPF Dynamic Routing — Closed-Loop Lifecycle (RESTCONF)", tag: "RESTCONF · L3", tool: "Draw.io", desc: "Model-driven RESTCONF enforcement of OSPF router-IDs, network statements, areas, and passive interfaces." },
-                    { src: "../images/diagrams/automation/closed-loop-static-routing.png", title: "Static Routing — Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · L3", tool: "Draw.io", desc: "XML/YANG NETCONF reconciliation of static route prefixes, next hops, and rogue route cleanup." },
-                    { src: "../images/diagrams/automation/closed-loop-hsrp.png", title: "HSRP Redundancy — Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · FHRP", tool: "Draw.io", desc: "NETCONF YANG verification and remediation of HSRP group VIPs, priorities, and preemption policies." },
-                    { src: "../images/diagrams/automation/closed-loop-nat.png", title: "NAT / PAT Overload — Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · Edge", tool: "Draw.io", desc: "End-to-end NETCONF compliance for NAT inside/outside interfaces, overload pools, and translation ACLs." }
+                    { src: "../images/diagrams/automation/closed-loop-vlans.png", title: "VLANs - Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "NetBox VLAN intent extraction, CLI collection, rogue VLAN purge, and post-remediation compliance verification." },
+                    { src: "../images/diagrams/automation/closed-loop-access-ports.png", title: "Access Ports - Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Automated enforcement of access-mode VLANs, PortFast, and BPDU Guard across enterprise switchports." },
+                    { src: "../images/diagrams/automation/closed-loop-trunk-ports.png", title: "802.1Q Trunk Ports - Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Allowed VLAN list reconciliation and encapsulation compliance enforcement across inter-switch trunk links." },
+                    { src: "../images/diagrams/automation/closed-loop-interfaces.png", title: "L3 Interfaces - Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L3", tool: "Draw.io", desc: "IPv4 addressing, subnet masks, descriptions, and administrative up/down state reconciliation." },
+                    { src: "../images/diagrams/automation/closed-loop-stp.png", title: "Spanning Tree (Rapid-PVST+) - Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · L2", tool: "Draw.io", desc: "Deterministic root bridge priority enforcement and STP mode validation across distribution switches." },
+                    { src: "../images/diagrams/automation/closed-loop-syslog.png", title: "Syslog Telemetry - Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · Ops", tool: "Draw.io", desc: "Centralized SIEM collector destination, severity level, and source-interface compliance remediation." },
+                    { src: "../images/diagrams/automation/closed-loop-snmp.png", title: "SNMPv2c/v3 - Closed-Loop Lifecycle (Netmiko)", tag: "Netmiko · Ops", tool: "Draw.io", desc: "Automated audit and remediation of SNMP community/user policies, ACL bindings, and trap hosts." },
+                    { src: "../images/diagrams/automation/closed-loop-roas.png", title: "Router-on-a-Stick (ROAS) - Closed-Loop Lifecycle (RESTCONF)", tag: "RESTCONF · L3", tool: "Draw.io", desc: "JSON RESTCONF management of 802.1Q subinterfaces, encapsulation tags, and inter-VLAN default gateways." },
+                    { src: "../images/diagrams/automation/closed-loop-ospf.png", title: "OSPF Dynamic Routing - Closed-Loop Lifecycle (RESTCONF)", tag: "RESTCONF · L3", tool: "Draw.io", desc: "Model-driven RESTCONF enforcement of OSPF router-IDs, network statements, areas, and passive interfaces." },
+                    { src: "../images/diagrams/automation/closed-loop-static-routing.png", title: "Static Routing - Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · L3", tool: "Draw.io", desc: "XML/YANG NETCONF reconciliation of static route prefixes, next hops, and rogue route cleanup." },
+                    { src: "../images/diagrams/automation/closed-loop-hsrp.png", title: "HSRP Redundancy - Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · FHRP", tool: "Draw.io", desc: "NETCONF YANG verification and remediation of HSRP group VIPs, priorities, and preemption policies." },
+                    { src: "../images/diagrams/automation/closed-loop-nat.png", title: "NAT / PAT Overload - Closed-Loop Lifecycle (NETCONF)", tag: "NETCONF · Edge", tool: "Draw.io", desc: "End-to-end NETCONF compliance for NAT inside/outside interfaces, overload pools, and translation ACLs." }
                 ]
             }
         ]

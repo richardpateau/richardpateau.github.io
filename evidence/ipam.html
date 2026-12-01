@@ -174,7 +174,7 @@
         <div class="kicker">Proof of Skills · IP Address Management &amp; Source of Truth</div>
         <h1>IPAM &amp; Network Source of Truth (Nautobot &amp; NetBox)</h1>
         <p class="subtitle">
-            Hands-on IP Address Management (IPAM) and Single Source of Truth (SOT) engineering implemented in <b>Nautobot v3</b> and <b>NetBox v4.7</b> — replacing static spreadsheets with REST API-driven prefix hierarchies, VLAN registries, relational interface-to-IP bindings, Day-1 zero-touch onboarding, and closed-loop compliance.
+            Hands-on IP Address Management (IPAM) and Single Source of Truth (SOT) engineering implemented in <b>Nautobot v3</b> and <b>NetBox v4.7</b> - replacing static spreadsheets with REST API-driven prefix hierarchies, VLAN registries, relational interface-to-IP bindings, Day-1 zero-touch onboarding, and closed-loop compliance.
         </p>
         <div class="tag-row">
             <span class="badge live">Nautobot v3 IPAM</span>
@@ -304,7 +304,7 @@
                 <h3>Nautobot IPAM &amp; Day-1 Zero-Touch Onboarding</h3>
                 <p>Centralized IPAM and DCIM database modeling all five Meridian enterprise sites, replacing manual spreadsheets with structured REST API objects consumed by Python, Ansible, and monitoring tools.</p>
                 <ul>
-                    <li><b>Prefix Hierarchy:</b> <code>10.10–10.50.0.0/16</code> site supernets, <code>172.16.0.0/16</code> WAN /30s, <code>10.255.0.0/16</code> loopbacks, <code>192.0.2.0/29</code> ISP peering</li>
+                    <li><b>Prefix Hierarchy:</b> <code>10.10-10.50.0.0/16</code> site supernets, <code>172.16.0.0/16</code> WAN /30s, <code>10.255.0.0/16</code> loopbacks, <code>192.0.2.0/29</code> ISP peering</li>
                     <li><b>Relational Binding:</b> Idempotent <code>pynautobot</code> pipeline creates Interfaces → IP Objects → <code>assigned_object_id</code> → <code>primary_ip4</code></li>
                     <li><b>Verified Scale:</b> Onboarded 18 network devices and 102 routed/management IPs into Nautobot + Cisco ISE in 4 minutes 17 seconds</li>
                     <li><b>Downstream Consumers:</b> Powers Jinja2 config generation, Ansible dynamic inventory, and automated PRTG/Grafana discovery</li>
@@ -323,7 +323,7 @@
                 <p>Authoritative NetBox v4.7 Source of Truth powering continuous multi-transport compliance audits (Netmiko, RESTCONF, NETCONF) with Jinja2 remediation, dry-run safety gates, and Splunk HEC telemetry.</p>
                 <ul>
                     <li><b>Direct IPAM API Queries:</b> Pulls <code>nb.ipam.ip_addresses.all()</code> and <code>nb.ipam.vlans.all()</code> with programmatic Python <code>ipaddress</code> CIDR splitting</li>
-                    <li><b>VLANs &amp; ROAS Gateways:</b> Models VLANs 10–70 &amp; 999 plus <code>roas</code>-tagged gateway subinterfaces (<code>10.10.20–70.1/24</code>) enforced via RESTCONF PATCH</li>
+                    <li><b>VLANs &amp; ROAS Gateways:</b> Models VLANs 10-70 &amp; 999 plus <code>roas</code>-tagged gateway subinterfaces (<code>10.10.20-70.1/24</code>) enforced via RESTCONF PATCH</li>
                     <li><b>Custom Fields &amp; Tags:</b> Drives interface operational intent (<code>should_be_up</code>, <code>roas</code>, <code>ospf</code>, STP edge guards, access/trunk VLAN whitelists)</li>
                     <li><b>JSON Config Contexts:</b> Declares HSRP VIPs (<code>192.168.10.1/.20.1</code>), static routes, OSPF processes, four-pillar NAT/PAT pools, and SNMP/Syslog collectors</li>
                 </ul>
@@ -370,50 +370,50 @@ const PREFIX_DATA = [
     // ================= 1. NAUTOBOT v3 (ENTERPRISE NETWORK DESIGN) =================
     {
         cidr: "10.10.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "New York HQ",
-        domain: "lan", vlanVrf: "VLANs 10–70, 80, 999",
-        keyIps: "HQ-R1: .2 · HQ-R2: .3 · Mgmt SW1–4: 10.10.50.10–13 · ASA DMZ: 10.10.80.1–2",
+        domain: "lan", vlanVrf: "VLANs 10-70, 80, 999",
+        keyIps: "HQ-R1: .2 · HQ-R2: .3 · Mgmt SW1-4: 10.10.50.10-13 · ASA DMZ: 10.10.80.1-2",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         role: "HQ parent supernet in Nautobot Locations hierarchy covering Users, Voice, Servers, Guest, Management, Printers/IoT, Infra, and DMZ."
     },
     {
         cidr: "10.20.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Chicago Branch",
-        domain: "lan", vlanVrf: "VLANs 10–70 · OSPF Area 20",
+        domain: "lan", vlanVrf: "VLANs 10-70 · OSPF Area 20",
         keyIps: "CHI-R1: 10.20.x.2/24 · CHI-R2: 10.20.x.3/24",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         role: "Chicago regional prefix block modeled in Nautobot IPAM with deterministic 3rd-octet-to-VLAN numbering."
     },
     {
         cidr: "10.30.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Dallas Branch",
-        domain: "lan", vlanVrf: "VLANs 10–70 · OSPF Area 30",
+        domain: "lan", vlanVrf: "VLANs 10-70 · OSPF Area 30",
         keyIps: "DAL-R1: 10.30.x.2/24 · DAL-R2: 10.30.x.3/24",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         role: "Dallas regional prefix block onboarded automatically via pynautobot YAML inventory and validated against live running configs."
     },
     {
         cidr: "10.40.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Miami Branch",
-        domain: "lan", vlanVrf: "VLANs 10–70 · OSPF Area 40",
+        domain: "lan", vlanVrf: "VLANs 10-70 · OSPF Area 40",
         keyIps: "MIA-R1: 10.40.x.2/24 · MIA-R2: 10.40.x.3/24",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         role: "Miami regional prefix block queried via Nautobot REST API for Jinja2 config rendering and drift auditing."
     },
     {
         cidr: "10.50.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Ashburn DR",
-        domain: "lan", vlanVrf: "DR VLANs 110–150 · OSPF Area 50",
+        domain: "lan", vlanVrf: "DR VLANs 110-150 · OSPF Area 50",
         keyIps: "ASH-R1 / ASH-R2 · Transit: 10.255.112.1 & .5/29",
         platform: "Nautobot v3", platClass: "plat-nautobot",
-        role: "Disaster Recovery site prefix block tracking isolated DR VLANs (110–150) and dedicated DR core router interfaces."
+        role: "Disaster Recovery site prefix block tracking isolated DR VLANs (110-150) and dedicated DR core router interfaces."
     },
     {
         cidr: "172.16.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "Enterprise WAN Core",
         domain: "wan", vlanVrf: "OSPF Area 0 · P2P /30 Links",
-        keyIps: "EDGE-1: 172.16.0.1–.13/30 · EDGE-2: 172.16.1.1–.13/30",
+        keyIps: "EDGE-1: 172.16.0.1-.13/30 · EDGE-2: 172.16.1.1-.13/30",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         role: "Point-to-point /30 WAN transit supernet connecting HQ-EDGE-1/2 to all four regional branches and Ashburn DR."
     },
     {
         cidr: "10.255.0.0/16", repo: "nautobot", repoName: "Meridian Enterprise", site: "All 5 Sites",
         domain: "wan", vlanVrf: "Loopbacks /32 & ASA Transit /29s",
-        keyIps: "Site Lo0: 10.255.{10..50}.1–2/32 · ASA Transit: 10.255.110–111.0/29",
+        keyIps: "Site Lo0: 10.255.{10..50}.1-2/32 · ASA Transit: 10.255.110-111.0/29",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         role: "Dedicated OSPF/BGP Router ID loopbacks (AS 65000) and firewall-to-edge/core /29 transit segments bound as primary_ip4."
     },
@@ -478,7 +478,7 @@ const PREFIX_DATA = [
     {
         cidr: "10.10.70.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox ROAS · Gi2.70",
         domain: "lan", vlanVrf: "VLAN 70 (NET_INFRA) · VLAN 999 NATIVE",
-        keyIps: "Gateway: 10.10.70.1/24 · 8 Active NetBox VLANs (10–70, 999)",
+        keyIps: "Gateway: 10.10.70.1/24 · 8 Active NetBox VLANs (10-70, 999)",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         role: "Network infrastructure VLAN backed by NetBox IPAM VLAN schema with case-insensitive name diffing and zero-touch provisioning."
     },
@@ -506,7 +506,7 @@ const PREFIX_DATA = [
     {
         cidr: "192.168.100.0/24", repo: "netbox", repoName: "Automation Engine", site: "NetBox Telemetry Context",
         domain: "context", vlanVrf: "SNMP & Syslog Collectors",
-        keyIps: "SNMP: 192.168.100.50 · Syslog: 192.168.100.60–.61",
+        keyIps: "SNMP: 192.168.100.50 · Syslog: 192.168.100.60-.61",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         role: "Authorized telemetry collector endpoints defined in NetBox Config Contexts while actively purging rogue SNMP/Syslog hosts."
     }
@@ -516,8 +516,8 @@ const EVIDENCE_DATA = [
     // ================= NAUTOBOT v3 (8 CAPTURES) =================
     {
         src: "../images/ipam/nautobot-prefixes.png",
-        title: "Nautobot v3 IPAM — Hierarchical Prefix Registry",
-        desc: "Authoritative Nautobot IPAM prefix table tracking all 5 Meridian sites (10.10–10.50.0.0/16), 172.16.0.0/16 WAN transit links, and 10.255.0.0/16 loopbacks.",
+        title: "Nautobot v3 IPAM - Hierarchical Prefix Registry",
+        desc: "Authoritative Nautobot IPAM prefix table tracking all 5 Meridian sites (10.10-10.50.0.0/16), 172.16.0.0/16 WAN transit links, and 10.255.0.0/16 loopbacks.",
         repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "lan",
         platform: "Nautobot v3", platClass: "plat-nautobot",
         projectUrl: "../projects/meridian.html#nautobot",
@@ -525,7 +525,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/nautobot-ip-addresses.png",
-        title: "Nautobot v3 IPAM — Managed IP Address Ledger",
+        title: "Nautobot v3 IPAM - Managed IP Address Ledger",
         desc: "Granular IP address inventory inside Nautobot binding /30 WAN links, /24 VLAN SVIs, and /32 loopbacks to active network devices and statuses.",
         repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "lan",
         platform: "Nautobot v3", platClass: "plat-nautobot",
@@ -534,7 +534,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/nautobot-interface-ip.png",
-        title: "Nautobot Relational Model — Interface-to-IP Binding",
+        title: "Nautobot Relational Model - Interface-to-IP Binding",
         desc: "Strict relational IPAM mapping linking physical and virtual Cisco interfaces to IP Address objects and device primary_ip4 attributes.",
         repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "wan",
         platform: "Nautobot v3", platClass: "plat-nautobot",
@@ -543,7 +543,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/nautobot-prefix-api-object.png",
-        title: "Nautobot REST API — Prefix Object JSON Payload",
+        title: "Nautobot REST API - Prefix Object JSON Payload",
         desc: "Structured Nautobot IPAM Prefix API object exposing CIDR boundaries, namespace, status, and tenant metadata to downstream automation.",
         repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "context",
         platform: "Nautobot v3", platClass: "plat-nautobot",
@@ -552,7 +552,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/nautobot-ip-api-object.png",
-        title: "Nautobot REST API — IP Address Object JSON Payload",
+        title: "Nautobot REST API - IP Address Object JSON Payload",
         desc: "Machine-readable IP Address JSON response returned by pynautobot used for dynamic Jinja2 templating and drift verification.",
         repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "context",
         platform: "Nautobot v3", platClass: "plat-nautobot",
@@ -561,7 +561,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/nautobot-pynautobot-prefix-query.png",
-        title: "pynautobot API Client — Querying Prefixes & Platforms",
+        title: "pynautobot API Client - Querying Prefixes & Platforms",
         desc: "Python pynautobot integration pulling device platforms, types, and authoritative IPAM prefixes directly from Nautobot REST endpoints.",
         repo: "nautobot", repoName: "Nautobot v3 · Meridian", domain: "context",
         platform: "Nautobot v3", platClass: "plat-nautobot",
@@ -590,8 +590,8 @@ const EVIDENCE_DATA = [
     // ================= NETBOX v4.7 (10 CAPTURES) =================
     {
         src: "../images/ipam/netbox-vlans-sot.png",
-        title: "NetBox v4.7 IPAM — Authoritative VLAN Registry",
-        desc: "NetBox IPAM modeling VLANs 10–70 and 999 (NATIVE_UNUSED) as Single Source of Truth for automated switch compliance and Jinja2 drift healing.",
+        title: "NetBox v4.7 IPAM - Authoritative VLAN Registry",
+        desc: "NetBox IPAM modeling VLANs 10-70 and 999 (NATIVE_UNUSED) as Single Source of Truth for automated switch compliance and Jinja2 drift healing.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
@@ -599,8 +599,8 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-roas-interfaces.png",
-        title: "NetBox v4.7 — ROAS Subinterface & Gateway IP Modeling",
-        desc: "HQ-EDGE-1 modeled in NetBox with OOB Mgmt 192.168.255.10/24 and tagged 802.1Q ROAS gateways (10.10.20.1–10.10.70.1/24) pushed via RESTCONF.",
+        title: "NetBox v4.7 - ROAS Subinterface & Gateway IP Modeling",
+        desc: "HQ-EDGE-1 modeled in NetBox with OOB Mgmt 192.168.255.10/24 and tagged 802.1Q ROAS gateways (10.10.20.1-10.10.70.1/24) pushed via RESTCONF.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
@@ -608,7 +608,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-access-ports-vlans.png",
-        title: "NetBox IPAM — Untagged Access Port VLAN Bindings",
+        title: "NetBox IPAM - Untagged Access Port VLAN Bindings",
         desc: "Authoritative switchport-to-VLAN access mappings in NetBox enforcing untagged broadcast domain membership and recovering from VLAN 1 drift.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
@@ -617,7 +617,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-trunk-ports-vlans.png",
-        title: "NetBox IPAM — 802.1Q Trunk Allowed VLAN Whitelists",
+        title: "NetBox IPAM - 802.1Q Trunk Allowed VLAN Whitelists",
         desc: "NetBox interface schema defining tagged 802.1Q trunk whitelists to eliminate unauthorized VLAN pruning or trunk hijack drift across switches.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "lan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
@@ -626,7 +626,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-hsrp-config-context.png",
-        title: "NetBox Config Context — HSRPv2 Virtual Gateway VIPs",
+        title: "NetBox Config Context - HSRPv2 Virtual Gateway VIPs",
         desc: "Authoritative HSRP group and Virtual IP schema (192.168.10.1 & 192.168.20.1, priorities, preemption) reconciled via NETCONF YANG with rogue group purging.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "context",
         platform: "NetBox v4.7", platClass: "plat-netbox",
@@ -635,8 +635,8 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-static-routing-context.png",
-        title: "NetBox Config Context — Declarative Static Route Prefixes",
-        desc: "NetBox JSON source of truth defining recursive, directly connected, and fully specified static prefixes (10.20.20–10.40.40.0/24) and next-hop gateways.",
+        title: "NetBox Config Context - Declarative Static Route Prefixes",
+        desc: "NetBox JSON source of truth defining recursive, directly connected, and fully specified static prefixes (10.20.20-10.40.40.0/24) and next-hop gateways.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "wan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
@@ -644,7 +644,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-ospf-config-context.png",
-        title: "NetBox Config Context — OSPF Process & Router ID Baseline",
+        title: "NetBox Config Context - OSPF Process & Router ID Baseline",
         desc: "Declarative OSPF control-plane parameters in NetBox driving RESTCONF/YANG validation, automated wildcard mask calculation, and Area 0 advertisements.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "wan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
@@ -653,7 +653,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-ospf-process-id.png",
-        title: "NetBox Custom Fields — OSPF Process & Tag Classification",
+        title: "NetBox Custom Fields - OSPF Process & Tag Classification",
         desc: "NetBox custom fields and interface tags linking IPAM interface subnets directly into dynamic OSPF routing process and area definitions.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "wan",
         platform: "NetBox v4.7", platClass: "plat-netbox",
@@ -662,7 +662,7 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-nat-config-context.png",
-        title: "NetBox Config Context — Declarative NAT/PAT & Pool Schema",
+        title: "NetBox Config Context - Declarative NAT/PAT & Pool Schema",
         desc: "Structured JSON Config Context in NetBox defining dynamic NAT pools, PAT overload bindings, static 1:1 mappings, and inside/outside boundaries.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "context",
         platform: "NetBox v4.7", platClass: "plat-netbox",
@@ -671,8 +671,8 @@ const EVIDENCE_DATA = [
     },
     {
         src: "../images/ipam/netbox-syslog-config-context.png",
-        title: "NetBox Config Context — Centralized Telemetry Collector IPs",
-        desc: "Authorized Syslog collector endpoints (192.168.100.60–.61) and Loopback0 source bindings modeled in NetBox with automated rogue collector purging.",
+        title: "NetBox Config Context - Centralized Telemetry Collector IPs",
+        desc: "Authorized Syslog collector endpoints (192.168.100.60-.61) and Loopback0 source bindings modeled in NetBox with automated rogue collector purging.",
         repo: "netbox", repoName: "NetBox v4.7 · Automation", domain: "context",
         platform: "NetBox v4.7", platClass: "plat-netbox",
         projectUrl: "../projects/network-automation-engine.html",
